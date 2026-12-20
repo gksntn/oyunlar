@@ -1,0 +1,31 @@
+{
+  "name": "Oyunlar: Tamirhane ve Muayenehane",
+  "short_name": "Oyunlar",
+  "id": "./",
+  "description": "Laptop tamir et ya da hasta muayene et. Tarayıcıda oynanan iki oyun.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#f4ead6",
+  "theme_color": "#17212b",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

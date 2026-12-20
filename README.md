@@ -1,8 +1,24 @@
 # Oyunlar
 
-Göksan Çağrı Tunç'un tarayıcıda oynanan iki oyunu:
+Göksan Çağrı Tunç'un tarayıcıda oynanan iki oyunu.
 
-- **Tamirhane: Laptop Doktoru**: Mahallenin teknik servisinde bozuk laptopları tamir et, müşterilerle pazarlık yap.
-- **Muayenehane: İnsan Doktoru**: Muayenehanede hastaları dinle, muayene et, doğru tedaviyi bul.
+**Oyna:** https://gksntn.github.io/oyunlar/
 
-Oyunlar Türkçe, İngilizce ve Almanca oynanabilir. Bilgisayarda, iPad'de ve telefonda (yatay) çalışır.
+| Oyun | Ne yapıyorsun? |
+|---|---|
+| **Tamirhane: Laptop Doktoru** | Mahallenin teknik servisi senin. Bozuk laptopları aç, arızayı bul, tamir et, fiyat için pazarlık yap. |
+| **Muayenehane: İnsan Doktoru** | Hastaları dinle, muayene et, doğru teşhisi koy, tedavi et. |
+
+- Türkçe, İngilizce ve Almanca oynanır (oyunun içinde "Dil" menüsü).
+- Bilgisayarda, iPad'de ve telefonda çalışır. Telefonda ve iPad'de cihazı yan çevir.
+- **Uygulama gibi kurmak için:** iPad/iPhone'da Safari → Paylaş → Ana Ekrana Ekle. Android'de Chrome menüsü → Uygulamayı yükle.
+- Bir kere açıldıktan sonra internetsiz de oynanır.
+
+## Klasörler
+
+- `index.html`: Açılış sayfası (iki oyunun kartları, dil seçimi)
+- `tamirhane/`: Tamirhane oyunu (`index.html` + karakter görselleri)
+- `muayenehane/`: Muayenehane oyunu (`index.html` + karakter ve tıbbi görseller)
+- `fonts/`: Yazı tipleri (Rubik, JetBrains Mono; SIL Open Font License)
+- `icons/`, `manifest.webmanifest`, `sw.js`: Uygulama simgesi ve çevrimdışı çalışma
+- `og.png`: Link paylaşınca görünen önizleme resmi

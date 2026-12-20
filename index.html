@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oyunlar · Göksan Çağrı Tunç</title>
+<meta name="description" content="Tamirhane ve Muayenehane: tarayıcıda, iPad'de ve telefonda oynanan iki oyun. İndirme yok, üyelik yok.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oyunlar: Tamirhane ve Muayenehane">
+<meta property="og:description" content="Laptop tamir et ya da hasta muayene et. Tarayıcıda oynanır, indirme yok, üyelik yok.">
+<meta property="og:image" content="https://gksntn.github.io/oyunlar/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gksntn.github.io/oyunlar/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17212b">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oyunlar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--ink:#17212b;--paper:#f4ead6;--y:#ffcf3f;--blue:#2459a0;--mint:#2bb3a3;--mut:#5b6876}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-image:radial-gradient(rgba(23,33,43,.07) 1.6px,transparent 1.7px);background-size:22px 22px;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1080px;margin:0 auto;padding:18px 22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:26px;letter-spacing:.5px}
+.brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.lang{display:flex;align-items:center;gap:8px;font-weight:700}
+select{font:700 16px Rubik,system-ui,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:7px 34px 7px 12px;
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 17px) 52%,calc(100% - 11px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+main{max-width:1080px;margin:0 auto;padding:10px 22px 30px}
+h1{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.05;margin:22px 0 8px;letter-spacing:.3px}
+.lead{font-size:clamp(16px,2.2vw,20px);color:var(--mut);margin:0 0 26px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:4px solid var(--ink);border-radius:26px;overflow:hidden;
+  box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.card:hover{transform:translateY(-3px);box-shadow:0 11px 0 rgba(0,0,0,.18)}
+.card:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.art{position:relative;height:230px;display:flex;align-items:flex-end;justify-content:center;gap:0;border-bottom:4px solid var(--ink);overflow:hidden}
+.tam .art{background:var(--blue);background-image:radial-gradient(rgba(255,255,255,.16) 2px,transparent 2.2px);background-size:18px 18px}
+.dok .art{background:#c9ece2;background-image:radial-gradient(rgba(23,33,43,.08) 2px,transparent 2.2px);background-size:18px 18px}
+.art img{height:214px;width:auto;margin:0 -26px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
+.art .tag{position:absolute;z-index:2;left:16px;top:14px;background:var(--y);border:3px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{margin:0;font-size:25px;font-weight:900;line-height:1.15}
+.card p{margin:0;color:var(--mut);font-size:16.5px;line-height:1.45;flex:1}
+.play{align-self:flex-start;margin-top:8px;background:var(--y);border:3px solid var(--ink);border-radius:16px;padding:10px 26px;font-weight:900;font-size:19px;box-shadow:0 4px 0 var(--ink)}
+.how{margin-top:34px;background:#fffdf7;border:3px dashed rgba(23,33,43,.35);border-radius:20px;padding:18px 22px}
+.how h3{margin:0 0 8px;font-size:20px;font-weight:900}
+.how ul{margin:0;padding-left:20px;color:var(--ink);line-height:1.6;font-size:16px}
+footer{max-width:1080px;margin:0 auto;padding:0 22px 30px;color:var(--mut);font-size:14.5px;font-weight:500}
+@media (max-width:520px){.art{height:190px}.art img{height:176px}.card h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icons/icon-192.png" alt=""><span>Oyunlar</span></div>
+  <label class="lang"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Dil / Language / Sprache"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
+</header>
+<main>
+  <h1 data-t="h1">İki oyun, bir sürü müşteri.</h1>
+  <p class="lead" data-t="lead">Tarayıcıda oynanır. İndirme yok, üyelik yok.</p>
+  <div class="cards">
+    <a class="card tam" href="tamirhane/">
+      <div class="art"><span class="tag" data-t="tamTag">Teknik servis</span><img src="tamirhane/chars/nermin_happy.webp" alt=""><img src="tamirhane/chars/zeynep_happy.webp" alt=""></div>
+      <div class="body"><h2 data-t="tamT">Tamirhane: Laptop Doktoru</h2>
+        <p data-t="tamD">Mahallenin teknik servisi senin. Bozuk laptopları aç, arızayı bul, tamir et ve fiyat için pazarlık yap.</p>
+        <span class="play" data-t="play">Oyna</span></div>
+    </a>
+    <a class="card dok" href="muayenehane/">
+      <div class="art"><span class="tag" data-t="dokTag">Mahalle doktoru</span><img src="muayenehane/chars/ayse_happy.webp" alt=""><img src="muayenehane/chars/kerem_happy.webp" alt=""></div>
+      <div class="body"><h2 data-t="dokT">Muayenehane: İnsan Doktoru</h2>
+        <p data-t="dokD">Hastaları dinle, ateşini ölç, stetoskopla dinle, röntgen çek. Doğru teşhisi koy ve tedavi et.</p>
+        <span class="play" data-t="play">Oyna</span></div>
+    </a>
+  </div>
+  <section class="how">
+    <h3 data-t="howT">Uygulama gibi kur</h3>
+    <ul>
+      <li data-t="how1">iPad ve iPhone: Safari'de Paylaş düğmesi → Ana Ekrana Ekle.</li>
+      <li data-t="how2">Android: Chrome menüsü (⋮) → Uygulamayı yükle ya da Ana ekrana ekle.</li>
+      <li data-t="how3">Bir kere açtıktan sonra internetsiz de oynanır.</li>
+      <li data-t="how4">Telefonda ve iPad'de cihazı yan çevir.</li>
+    </ul>
+  </section>
+</main>
+<footer><span data-t="by">Yapan</span>: Göksan Çağrı Tunç</footer>
+<script>
+(function(){
+  var T={
+    tr:{title:'Oyunlar · Göksan Çağrı Tunç',h1:'İki oyun, bir sürü müşteri.',lead:'Tarayıcıda oynanır. İndirme yok, üyelik yok.',tamTag:'Teknik servis',tamT:'Tamirhane: Laptop Doktoru',
+      tamD:'Mahallenin teknik servisi senin. Bozuk laptopları aç, arızayı bul, tamir et ve fiyat için pazarlık yap.',dokTag:'Mahalle doktoru',dokT:'Muayenehane: İnsan Doktoru',
+      dokD:'Hastaları dinle, ateşini ölç, stetoskopla dinle, röntgen çek. Doğru teşhisi koy ve tedavi et.',play:'Oyna',howT:'Uygulama gibi kur',
+      how1:'iPad ve iPhone: Safari\'de Paylaş düğmesi → Ana Ekrana Ekle.',how2:'Android: Chrome menüsü (⋮) → Uygulamayı yükle ya da Ana ekrana ekle.',
+      how3:'Bir kere açtıktan sonra internetsiz de oynanır.',how4:'Telefonda ve iPad\'de cihazı yan çevir.',by:'Yapan'},
+    en:{title:'Games · Göksan Çağrı Tunç',h1:'Two games, plenty of customers.',lead:'Plays in your browser. No download, no sign-up.',tamTag:'Repair shop',tamT:'Repair Shop: Laptop Doctor',
+      tamD:'The neighborhood repair shop is yours. Open broken laptops, find the fault, fix it and haggle over the price.',dokTag:'Neighborhood doctor',dokT:'The Clinic: Human Doctor',
+      dokD:'Listen to your patients, take their temperature, use the stethoscope, take an X-ray. Find the right diagnosis and treat them.',play:'Play',howT:'Install it like an app',
+      how1:'iPad and iPhone: in Safari tap Share → Add to Home Screen.',how2:'Android: Chrome menu (⋮) → Install app or Add to Home screen.',
+      how3:'After the first visit it also works offline.',how4:'On phones and iPads, turn the device sideways.',by:'Made by'},
+    de:{title:'Spiele · Göksan Çağrı Tunç',h1:'Zwei Spiele, jede Menge Kundschaft.',lead:'Läuft im Browser. Kein Download, keine Anmeldung.',tamTag:'Werkstatt',tamT:'Werkstatt: Laptop-Doktor',
+      tamD:'Die Reparaturwerkstatt im Viertel gehört dir. Öffne kaputte Laptops, finde den Fehler, repariere ihn und handle den Preis aus.',dokTag:'Hausarzt im Viertel',dokT:'Die Praxis: Menschendoktor',
+      dokD:'Hör deinen Patienten zu, miss Fieber, hör sie mit dem Stethoskop ab, mach ein Röntgenbild. Stell die richtige Diagnose und behandle sie.',play:'Spielen',howT:'Wie eine App installieren',
+      how1:'iPad und iPhone: in Safari auf Teilen → Zum Home-Bildschirm.',how2:'Android: Chrome-Menü (⋮) → App installieren oder Zum Startbildschirm hinzufügen.',
+      how3:'Nach dem ersten Besuch läuft es auch offline.',how4:'Auf Handy und iPad das Gerät quer halten.',by:'Gemacht von'}
+  };
+  var KEYS=['tamirhane_lang','muayenehane_lang'];
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function put(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  var L=get('oyunlar_lang');
+  if(!T[L]){var n=(navigator.language||'').slice(0,2).toLowerCase();L=T[n]?n:'en';}
+  KEYS.forEach(function(k){if(!get(k))put(k,L);});
+  function apply(l){
+    document.documentElement.lang=l;document.title=T[l].title;
+    var els=document.querySelectorAll('[data-t]');
+    for(var i=0;i<els.length;i++){var v=T[l][els[i].getAttribute('data-t')];if(v!=null)els[i].textContent=v;}
+  }
+  var sel=document.getElementById('lang');sel.value=L;apply(L);
+  sel.addEventListener('change',function(){L=sel.value;put('oyunlar_lang',L);KEYS.forEach(function(k){put(k,L);});apply(L);});
+  if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+})();
+</script>
+</body>
+</html>

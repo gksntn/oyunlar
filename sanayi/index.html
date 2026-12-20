@@ -635,6 +635,27 @@ function portrait(id,m='neutral'){
   return '';
 }
 
+/* ---------- Alet panosu ---------- */
+function pegTools(){
+  const O='#17212b',M='#c9ced6',MD='#9aa1ab',B='#8a9099';
+  // önce kalın kontur, sonra dolgu: iç çizgisiz temiz siluet
+  const sil=(sh,fill)=>`<g stroke="${O}" stroke-width="5" stroke-linejoin="round" fill="${O}">${sh}</g><g fill="${fill}">${sh}</g>`;
+  const hook=(x,y)=>`<path d="M${x} ${y-12}v8q0 6 5 6" fill="none" stroke="#3a3f47" stroke-width="3.5" stroke-linecap="round"/>`;
+  const wrench=(x,y,k)=>{const L=74*k,r=9*k,j=10*k,o=4.6*k,w=3.4*k,yy=Math.sqrt(j*j-o*o);
+    const sh=`<circle cx="0" cy="0" r="${r}"/><path d="M${-w} ${r*.6}L${-w*.8} ${L-j*.6}H${w*.8}L${w} ${r*.6}Z"/><path d="M${-o} ${L+yy}V${L-j*.15}H${o}V${L+yy}A${j} ${j} 0 1 0 ${-o} ${L+yy}Z"/>`;
+    return `<g transform="translate(${x} ${y}) rotate(-4)">${sil(sh,M)}<path d="M${-w*.35} ${r+3}V${L-j-2}" stroke="#eef1f5" stroke-width="${1.6*k}" stroke-linecap="round"/><polygon points="${[0,1,2,3,4,5].map(i=>{const t=i*Math.PI/3+Math.PI/6;return (Math.cos(t)*r*.5).toFixed(1)+','+(Math.sin(t)*r*.5).toFixed(1)}).join(' ')}" fill="${B}" stroke="${O}" stroke-width="2"/></g>`+hook(x,y-r*.2+2);};
+  const driver=(x,y,c)=>`<g transform="translate(${x} ${y})">${sil('<rect x="-7" y="0" width="14" height="36" rx="6"/><rect x="-2.2" y="34" width="4.4" height="44"/><path d="M-2.2 77L-3.2 86H3.2L2.2 77Z"/>',M)}<rect x="-7" y="0" width="14" height="36" rx="6" fill="${c}"/><path d="M-3 6v24M1 6v24M5 8v20" stroke="rgba(0,0,0,.25)" stroke-width="1.6"/><rect x="-7" y="30" width="14" height="5" fill="#2b2f36"/><circle cy="-4" r="4" fill="none" stroke="${O}" stroke-width="2.5"/></g>`+hook(x,y-2);
+  const hammer=`<g transform="translate(206 124)">${sil('<rect x="-5.5" y="0" width="11" height="92" rx="5"/><path d="M-30 -10H14Q24 -10 30 -16L28 -4Q24 6 14 6H-30Z"/>',M)}<rect x="-5.5" y="7" width="11" height="85" rx="5" fill="#b9793f"/><path d="M-2 14v70" stroke="#d99a5c" stroke-width="2"/><rect x="-5.5" y="62" width="11" height="30" rx="5" fill="#2b2f36"/><rect x="-30" y="-10" width="8" height="16" fill="#e3e7ec"/></g><circle cx="196" cy="138" r="3.5" fill="#3a3f47"/><circle cx="216" cy="138" r="3.5" fill="#3a3f47"/>`;
+  const pliers=`<g transform="translate(66 236)">${sil('<path d="M-7 2Q-7 -14 0 -24Q7 -14 7 2Z"/><circle cx="0" cy="4" r="7"/><path d="M-4 8L-16 78L-8 80L3 10Z"/><path d="M4 8L16 78L8 80L-3 10Z"/>',M)}<path d="M-6 30L-15.5 77L-8.5 79L-1 32Z" fill="#c0392b"/><path d="M6 30L15.5 77L8.5 79L1 32Z" fill="#c0392b"/><path d="M0 -22V-2" stroke="${O}" stroke-width="1.8"/><path d="M-3 -12h6M-3 -7h6" stroke="${MD}" stroke-width="1.2"/><circle cx="0" cy="4" r="2.6" fill="${O}"/></g>${hook(66,212)}`;
+  const ratchet=`<g transform="translate(112 232) rotate(6)">${sil('<circle cx="0" cy="0" r="12"/><rect x="-5" y="8" width="10" height="78" rx="4"/>',M)}<circle r="7" fill="${MD}" stroke="${O}" stroke-width="2"/><rect x="-3.5" y="-3.5" width="7" height="7" fill="${O}"/><rect x="-5" y="44" width="10" height="42" rx="4" fill="#2b2f36"/><path d="M-5 50h10M-5 56h10M-5 62h10M-5 68h10M-5 74h10" stroke="#4a4f57" stroke-width="1.5"/></g>${hook(112,222)}`;
+  const jug=(x,c,t)=>`<g transform="translate(${x} 252)">${sil('<path d="M6 10H34L46 22V62Q46 66 42 66H6Q2 66 2 62V14Q2 10 6 10Z"/><rect x="8" y="2" width="12" height="10" rx="2"/><path d="M26 10H40L46 18V30H38V20Q38 16 34 16H26Z"/>',c)}<rect x="8" y="2" width="12" height="9" rx="2" fill="#2b2f36"/><path d="M28 12H38Q42 12 43 18V26H40V20Q40 16 36 16H28Z" fill="${B}" opacity=".9"/><rect x="6" y="32" width="36" height="26" rx="2" fill="#fffdf7"/><text x="24" y="43" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="6.6" fill="${O}">MOTOR YAĞI</text><text x="24" y="54" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="9.5" fill="#c0392b">${t}</text><path d="M5 14V60" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/></g>`;
+  const spray=`<g transform="translate(262 254)">${sil('<rect x="0" y="10" width="22" height="56" rx="4"/><rect x="5" y="0" width="12" height="12" rx="2"/>','#2e6fd1')}<rect x="5" y="0" width="12" height="11" rx="2" fill="#e3e7ec"/><rect x="2" y="26" width="18" height="22" fill="#ffcf3f"/><text x="11" y="41" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="8" fill="${O}">PAS</text></g>`;
+  const shelf=`<rect x="150" y="318" width="156" height="9" rx="2" fill="#6b4a2e" stroke="${O}" stroke-width="3"/><path d="M162 327l10 10M294 327l-10 10" stroke="#3a3f47" stroke-width="4" stroke-linecap="round"/>`;
+  return [.86,.92,.98,1.04,1.1].map((k,i)=>wrench(48+i*27,122,k)).join('')
+    +hammer+driver(254,124,'#c0392b')+driver(274,124,'#ffcf3f')+driver(294,124,'#2e6fd1')
+    +pliers+ratchet+shelf+jug(152,'#ffcf3f','10W-40')+jug(204,'#2f8f5b','5W-30')+spray;
+}
+
 /* ---------- Kabul tezgâhı ---------- */
 function counterBG(){
   return `<svg viewBox="0 0 1000 640" width="1000" height="640" xmlns="http://www.w3.org/2000/svg">
@@ -644,10 +665,7 @@ function counterBG(){
 <rect width="1000" height="22" fill="#c0392b"/><rect y="22" width="1000" height="6" fill="#8e2a20"/>
 <rect x="24" y="92" width="290" height="250" rx="8" fill="#8a9099"/><rect x="24" y="92" width="290" height="250" rx="8" fill="url(#peg)"/>
 <rect x="24" y="92" width="290" height="250" rx="8" fill="none" stroke="#4a4f57" stroke-width="6"/>
-${[0,1,2,3,4].map(i=>`<g transform="translate(${56+i*48} 120) rotate(${i%2?8:-6})"><path d="M8 0a8 8 0 0 0-2 12L4 90a4 4 0 0 0 8 0L10 12A8 8 0 0 0 8 0z" fill="#c9ced6" stroke="#17212b" stroke-width="2.5"/></g>`).join('')}
-<g transform="translate(60 250)"><circle r="34" fill="#2b2f36" stroke="#17212b" stroke-width="3"/><circle r="18" fill="#c9ced6" stroke="#17212b" stroke-width="3"/></g>
-<g transform="translate(150 230)"><rect width="56" height="80" rx="10" fill="#ffcf3f" stroke="#17212b" stroke-width="3"/><rect x="8" y="8" width="40" height="20" rx="3" fill="#c9d4b8" stroke="#17212b" stroke-width="2"/><circle cx="28" cy="52" r="13" fill="#2b2f36"/></g>
-<g transform="translate(236 236)"><path d="M10 6h30l8 10v50a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V12z" fill="#ffcf3f" stroke="#17212b" stroke-width="3"/><rect x="14" y="-2" width="12" height="9" fill="#17212b"/><text x="27" y="48" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="13" fill="#17212b">10W40</text></g>
+${pegTools()}
 <g transform="translate(34 40)"><rect width="270" height="38" rx="6" fill="#2b2f36"/><text x="135" y="25" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="16" fill="#ffcf3f">Dürüst usta · Garantili işçilik</text></g>
 <rect x="330" y="32" width="340" height="50" rx="10" fill="#ffcf3f" stroke="#17212b" stroke-width="4"/>
 <text x="500" y="66" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="25" fill="#8e2a20">SANAYİ OTO SERVİS</text>

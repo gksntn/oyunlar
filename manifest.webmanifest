@@ -1,8 +1,8 @@
 {
-  "name": "Oyunlar: Tamirhane ve Muayenehane",
+  "name": "Oyunlar: Tamirhane, Sanayi ve Muayenehane",
   "short_name": "Oyunlar",
   "id": "./",
-  "description": "Laptop tamir et ya da hasta muayene et. Tarayıcıda oynanan iki oyun.",
+  "description": "Laptop tamir et, araba onar ya da hasta muayene et. Tarayıcıda oynanan üç oyun.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

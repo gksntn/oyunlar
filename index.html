@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oyunlar · Göksan Çağrı Tunç</title>
-<meta name="description" content="Tamirhane ve Muayenehane: tarayıcıda, iPad'de ve telefonda oynanan iki oyun. İndirme yok, üyelik yok.">
+<meta name="description" content="Tamirhane, Sanayi ve Muayenehane: tarayıcıda, iPad'de ve telefonda oynanan üç oyun. İndirme yok, üyelik yok.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Oyunlar: Tamirhane ve Muayenehane">
-<meta property="og:description" content="Laptop tamir et ya da hasta muayene et. Tarayıcıda oynanır, indirme yok, üyelik yok.">
+<meta property="og:title" content="Oyunlar: Tamirhane, Sanayi ve Muayenehane">
+<meta property="og:description" content="Laptop tamir et, araba onar ya da hasta muayene et. Tarayıcıda oynanır, indirme yok, üyelik yok.">
 <meta property="og:image" content="https://gksntn.github.io/oyunlar/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,13 +40,14 @@ select{font:700 16px Rubik,system-ui,sans-serif;color:var(--ink);background:#fff
 main{max-width:1080px;margin:0 auto;padding:10px 22px 30px}
 h1{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.05;margin:22px 0 8px;letter-spacing:.3px}
 .lead{font-size:clamp(16px,2.2vw,20px);color:var(--mut);margin:0 0 26px;font-weight:500}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
 .card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:4px solid var(--ink);border-radius:26px;overflow:hidden;
   box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
 .card:hover{transform:translateY(-3px);box-shadow:0 11px 0 rgba(0,0,0,.18)}
 .card:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .art{position:relative;height:230px;display:flex;align-items:flex-end;justify-content:center;gap:0;border-bottom:4px solid var(--ink);overflow:hidden}
 .tam .art{background:var(--blue);background-image:radial-gradient(rgba(255,255,255,.16) 2px,transparent 2.2px);background-size:18px 18px}
+.san .art{background:#c0392b;background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 14px,transparent 14px 28px)}
 .dok .art{background:#c9ece2;background-image:radial-gradient(rgba(23,33,43,.08) 2px,transparent 2.2px);background-size:18px 18px}
 .art img{height:214px;width:auto;margin:0 -26px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
 .art .tag{position:absolute;z-index:2;left:16px;top:14px;background:var(--y);border:3px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
@@ -67,13 +68,19 @@ footer{max-width:1080px;margin:0 auto;padding:0 22px 30px;color:var(--mut);font-
   <label class="lang"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Dil / Language / Sprache"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
 </header>
 <main>
-  <h1 data-t="h1">İki oyun, bir sürü müşteri.</h1>
+  <h1 data-t="h1">Üç oyun, bir sürü müşteri.</h1>
   <p class="lead" data-t="lead">Tarayıcıda oynanır. İndirme yok, üyelik yok.</p>
   <div class="cards">
     <a class="card tam" href="tamirhane/">
       <div class="art"><span class="tag" data-t="tamTag">Teknik servis</span><img src="tamirhane/chars/nermin_happy.webp" alt=""><img src="tamirhane/chars/zeynep_happy.webp" alt=""></div>
       <div class="body"><h2 data-t="tamT">Tamirhane: Laptop Doktoru</h2>
         <p data-t="tamD">Mahallenin teknik servisi senin. Bozuk laptopları aç, arızayı bul, tamir et ve fiyat için pazarlık yap.</p>
+        <span class="play" data-t="play">Oyna</span></div>
+    </a>
+    <a class="card san" href="sanayi/">
+      <div class="art"><span class="tag" data-t="sanTag">Oto sanayi</span><img src="sanayi/chars/rifat_happy.webp" alt=""><img src="sanayi/chars/emre_happy.webp" alt=""></div>
+      <div class="body"><h2 data-t="sanT">Sanayi: Oto Ustası</h2>
+        <p data-t="sanD">Rıfat Usta atölyeyi sana devretti. Arabayı lifte kaldır, lastik, akü, fren ve motor arızalarını bul, tamir et.</p>
         <span class="play" data-t="play">Oyna</span></div>
     </a>
     <a class="card dok" href="muayenehane/">
@@ -97,23 +104,23 @@ footer{max-width:1080px;margin:0 auto;padding:0 22px 30px;color:var(--mut);font-
 <script>
 (function(){
   var T={
-    tr:{title:'Oyunlar · Göksan Çağrı Tunç',h1:'İki oyun, bir sürü müşteri.',lead:'Tarayıcıda oynanır. İndirme yok, üyelik yok.',tamTag:'Teknik servis',tamT:'Tamirhane: Laptop Doktoru',
-      tamD:'Mahallenin teknik servisi senin. Bozuk laptopları aç, arızayı bul, tamir et ve fiyat için pazarlık yap.',dokTag:'Mahalle doktoru',dokT:'Muayenehane: İnsan Doktoru',
+    tr:{title:'Oyunlar · Göksan Çağrı Tunç',h1:'Üç oyun, bir sürü müşteri.',lead:'Tarayıcıda oynanır. İndirme yok, üyelik yok.',tamTag:'Teknik servis',tamT:'Tamirhane: Laptop Doktoru',
+      tamD:'Mahallenin teknik servisi senin. Bozuk laptopları aç, arızayı bul, tamir et ve fiyat için pazarlık yap.',sanTag:'Oto sanayi',sanT:'Sanayi: Oto Ustası',sanD:'Rıfat Usta atölyeyi sana devretti. Arabayı lifte kaldır, lastik, akü, fren ve motor arızalarını bul, tamir et.',dokTag:'Mahalle doktoru',dokT:'Muayenehane: İnsan Doktoru',
       dokD:'Hastaları dinle, ateşini ölç, stetoskopla dinle, röntgen çek. Doğru teşhisi koy ve tedavi et.',play:'Oyna',howT:'Uygulama gibi kur',
       how1:'iPad ve iPhone: Safari\'de Paylaş düğmesi → Ana Ekrana Ekle.',how2:'Android: Chrome menüsü (⋮) → Uygulamayı yükle ya da Ana ekrana ekle.',
       how3:'Bir kere açtıktan sonra internetsiz de oynanır.',how4:'Telefonda ve iPad\'de cihazı yan çevir.',by:'Yapan'},
-    en:{title:'Games · Göksan Çağrı Tunç',h1:'Two games, plenty of customers.',lead:'Plays in your browser. No download, no sign-up.',tamTag:'Repair shop',tamT:'Repair Shop: Laptop Doctor',
-      tamD:'The neighborhood repair shop is yours. Open broken laptops, find the fault, fix it and haggle over the price.',dokTag:'Neighborhood doctor',dokT:'The Clinic: Human Doctor',
+    en:{title:'Games · Göksan Çağrı Tunç',h1:'Three games, plenty of customers.',lead:'Plays in your browser. No download, no sign-up.',tamTag:'Repair shop',tamT:'Repair Shop: Laptop Doctor',
+      tamD:'The neighborhood repair shop is yours. Open broken laptops, find the fault, fix it and haggle over the price.',sanTag:'Car garage',sanT:'Garage Row: Car Mechanic',sanD:'Master Rıfat handed you his garage. Put cars on the lift and fix tires, batteries, brakes and engine trouble.',dokTag:'Neighborhood doctor',dokT:'The Clinic: Human Doctor',
       dokD:'Listen to your patients, take their temperature, use the stethoscope, take an X-ray. Find the right diagnosis and treat them.',play:'Play',howT:'Install it like an app',
       how1:'iPad and iPhone: in Safari tap Share → Add to Home Screen.',how2:'Android: Chrome menu (⋮) → Install app or Add to Home screen.',
       how3:'After the first visit it also works offline.',how4:'On phones and iPads, turn the device sideways.',by:'Made by'},
-    de:{title:'Spiele · Göksan Çağrı Tunç',h1:'Zwei Spiele, jede Menge Kundschaft.',lead:'Läuft im Browser. Kein Download, keine Anmeldung.',tamTag:'Werkstatt',tamT:'Werkstatt: Laptop-Doktor',
-      tamD:'Die Reparaturwerkstatt im Viertel gehört dir. Öffne kaputte Laptops, finde den Fehler, repariere ihn und handle den Preis aus.',dokTag:'Hausarzt im Viertel',dokT:'Die Praxis: Menschendoktor',
+    de:{title:'Spiele · Göksan Çağrı Tunç',h1:'Drei Spiele, jede Menge Kundschaft.',lead:'Läuft im Browser. Kein Download, keine Anmeldung.',tamTag:'Werkstatt',tamT:'Werkstatt: Laptop-Doktor',
+      tamD:'Die Reparaturwerkstatt im Viertel gehört dir. Öffne kaputte Laptops, finde den Fehler, repariere ihn und handle den Preis aus.',sanTag:'Autowerkstatt',sanT:'Werkstattmeile: Automechaniker',sanD:'Meister Rıfat hat dir seine Werkstatt übergeben. Heb Autos auf die Bühne und repariere Reifen, Batterien, Bremsen und Motorprobleme.',dokTag:'Hausarzt im Viertel',dokT:'Die Praxis: Menschendoktor',
       dokD:'Hör deinen Patienten zu, miss Fieber, hör sie mit dem Stethoskop ab, mach ein Röntgenbild. Stell die richtige Diagnose und behandle sie.',play:'Spielen',howT:'Wie eine App installieren',
       how1:'iPad und iPhone: in Safari auf Teilen → Zum Home-Bildschirm.',how2:'Android: Chrome-Menü (⋮) → App installieren oder Zum Startbildschirm hinzufügen.',
       how3:'Nach dem ersten Besuch läuft es auch offline.',how4:'Auf Handy und iPad das Gerät quer halten.',by:'Gemacht von'}
   };
-  var KEYS=['tamirhane_lang','muayenehane_lang'];
+  var KEYS=['tamirhane_lang','muayenehane_lang','sanayi_lang'];
   function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
   function put(k,v){try{localStorage.setItem(k,v);}catch(e){}}
   var L=get('oyunlar_lang');

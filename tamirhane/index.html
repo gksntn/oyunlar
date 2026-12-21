@@ -1878,13 +1878,13 @@ function hintBar(){
   const h=$('#hint');if(!J)return;
   const g=guideOn();
   if(g&&Date.now()>=toolTipUntil){const s=nextStep();h.className='tut';h.innerHTML=`<b>${J.tut?'Adım':'Sıradaki adım'}:</b><span>${esc(s.t)}</span>`;highlight(s.hl);}
-  else{h.className='';const nm=T.part?'Elinde: '+PARTS[T.part].n:T.tool==='screwdriver'&&S.tools.edriver?(elec()?'Elektrikli tornavida':'Manuel tornavida'):(TOOLS.find(t=>t[0]===T.tool)||['',''])[1];const tx=T.tool==='screwdriver'&&S.tools.edriver?(elec()?'Bir vidaya dokun, hepsi tek seferde çıkar. Manuele geçmek için tornavidaya tekrar bas.':'Her vida 10 basışta çıkar. Elektrikliye geçmek için tornavidaya tekrar bas.'):TOOLTXT[T.tool];h.innerHTML=`<b>${esc(nm)}</b><span>${esc(T.part?'Yerine dokunarak tak.':tx||'')}</span>`;if(!g)highlight([]);}
+  else{h.className='';const nm=T.part?'Elinde: '+PARTS[T.part].n:T.tool==='screwdriver'&&S.tools.edriver?(elec()?'Elektrikli tornavida':'Manuel tornavida'):(TOOLS.find(t=>t[0]===T.tool)||['',''])[1];const tx=T.tool==='screwdriver'&&S.tools.edriver?(elec()?'Bir vidaya dokun, hepsi tek seferde çıkar. Manuele geçmek için tornavidaya tekrar bas.':'Her vida 10 basışta çıkar. Elektrikliye geçmek için tornavidaya tekrar bas.'):TOOLTXT[T.tool];h.innerHTML=`<b>${esc(nm)}</b><span>${esc(T.part?'Yerine dokunarak tak.':tx||'')}</span>`;highlight(g?nextStep().hl:[]);}
 }
 function highlight(list){
   $$('.pulse').forEach(e=>e.classList.remove('pulse'));
   const g=$('#hlL');if(!g)return;let s='';
   for(const k of list||[]){
-    if(k.startsWith('#')){const e=$(k);e&&e.classList.add('pulse');continue;}
+    if(k.startsWith('#')){if(k==='#t-'+T.tool&&!T.part)continue;if(k==='#tParts'&&(T.part||($('#drawer')&&$('#drawer').classList.contains('on'))))continue;const e=$(k);e&&e.classList.add('pulse');continue;}
     let b=BOX[k];
     if(k==='disk'&&!J.hdd)b=[596,262,206,60];
     if(k.startsWith('screw')){const [x,y]=SCREWS[+k.slice(5)];b=[x-18,y-18,36,36];}

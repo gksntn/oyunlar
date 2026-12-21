@@ -958,6 +958,9 @@ ${J.steam?`<g class="steam">${[0,1,2].map(i=>`<circle cx="${f1(hd[0]-60+i*24)}" 
 }
 
 /* ---- kaput (motor bölmesi, üstten; görsel: cars/engine.webp) ---- */
+/* kaputun içindeki kaporta rengini arabanın rengine boya (maske: cars/engine_mask.webp) */
+function paintBay(){const c=J.car;if(!c||!c.body)return '';const n=parseInt(c.body.slice(1),16),lum=(.3*(n>>16)+.59*(n>>8&255)+.11*(n&255))/255;
+  return `<defs><mask id="bodyM" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="852"><image href="cars/engine_mask.webp" x="0" y="0" width="1000" height="852"/></mask></defs><rect width="1000" height="852" fill="${c.body}" mask="url(#bodyM)" style="mix-blend-mode:color"/><rect width="1000" height="852" fill="${c.body}" mask="url(#bodyM)" opacity="${lum>.8?.5:lum<.3?.45:.22}"/>`;}
 const YENI=(x,y)=>`<g pointer-events="none"><rect x="${x-24}" y="${y}" width="48" height="17" rx="4" fill="#ffcf3f" stroke="#17212b" stroke-width="2"/><text x="${x}" y="${y+12.5}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="10" font-weight="900" fill="#17212b">YENİ</text></g>`;
 const HIT=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="transparent"/>`;
 const COILX=[438,488,540,598];
@@ -966,7 +969,7 @@ function hoodSVG(){
   const coils=[1,2,3,4].map(i=>{const x=COILX[i-1];return `<g data-c="coil" data-i="${i}">${HIT(x-24,382,48,64)}${J.plugNew===i?YENI(x,446):''}</g>`;}).join('');
   const glow=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="70" ry="46" fill="url(#hlGlow)" pointer-events="none"/>`;
   return `<g id="vHoodG"><defs><radialGradient id="hlGlow"><stop offset="0" stop-color="#fffbe0" stop-opacity=".95"/><stop offset=".5" stop-color="#fff3a0" stop-opacity=".55"/><stop offset="1" stop-color="#fff3a0" stop-opacity="0"/></radialGradient></defs>
-<g id="engG" class="${run?'shake':''}"><image href="cars/engine.webp" x="0" y="0" width="1000" height="852"/></g>
+<g id="engG" class="${run?'shake':''}"><image href="cars/engine.webp" x="0" y="0" width="1000" height="852"/>${paintBay()}</g>
 <g data-c="radiator">${HIT(286,648,440,50)}</g>
 <g data-c="battery">${HIT(138,172,166,130)}
 ${has('battery')?'<g fill="#f4f6f8" opacity=".92" pointer-events="none"><circle cx="276" cy="202" r="6"/><circle cx="286" cy="208" r="4.5"/><circle cx="298" cy="200" r="4"/><circle cx="270" cy="212" r="3.5"/><circle cx="196" cy="196" r="4"/><circle cx="168" cy="200" r="3.5"/></g>':''}

@@ -478,7 +478,9 @@ const STATES={
   burak:{geo:{cx:500,top:105,r:170,chin:595,eye:345},has:['h0','h1','h2','h3','b0']},
   cemil:{geo:{cx:500,top:75,r:180,chin:600,eye:328},has:['h0','h1','h2','h3','b1','b0']},
   riza:{geo:{cx:489,top:74,r:186,chin:612,eye:312},has:['h0','h1','h2','h3','b0']},
-  deniz:{geo:{cx:497,top:77,r:169,chin:577,eye:335},has:['h0','h1','h2','h3']}
+  deniz:{geo:{cx:497,top:77,r:169,chin:577,eye:335},has:['h0','h1','h2','h3']},
+  kaan:{geo:{cx:526,top:87,r:189,chin:612,eye:360},has:['h0','h1','h2','h3','b0']},
+  lilith:{geo:{cx:525,top:50,r:187,chin:519,eye:306},has:['h0','h1']}
 };
 const PIX=90,PIY=40,PIW=820;
 
@@ -928,9 +930,10 @@ function pgeo(){const ST=J.view==='front'&&STATES[J.c];const P=ST?Object.assign(
 function stateComp(){
   const st=STATES[J.c],g=st.geo,r=g.r,cx=g.cx,eye=g.eye,chin=g.chin,has=k=>st.has.includes(k);
   const xl=cx-.62*r,xr=cx+.62*r,yT=g.top+.55*r,yC=eye-.36*r,f=n=>n.toFixed(1);
-  const R={top:`M0 0H1000V${f(yT)}H${f(xr)}V${f(yC)}H${f(xl)}V${f(yT)}H0Z`,
-    L3:`M0 ${f(yT)}H${f(xl)}V${f(eye)}H0Z`,L2:`M0 ${f(eye)}H${f(xl)}V${f(eye+.6*r)}H0Z`,L1:`M0 ${f(eye+.6*r)}H${f(xl)}V${f(chin+.1*r)}H0Z`,
-    R3:`M1000 ${f(yT)}H${f(xr)}V${f(eye)}H1000Z`,R2:`M1000 ${f(eye)}H${f(xr)}V${f(eye+.6*r)}H1000Z`,R1:`M1000 ${f(eye+.6*r)}H${f(xr)}V${f(chin+.1*r)}H1000Z`,
+  const xa=Math.max(0,cx-1.5*r),xb=Math.min(1000,cx+1.5*r);
+  const R={top:`M${f(xa)} 0H${f(xb)}V${f(yT)}H${f(xr)}V${f(yC)}H${f(xl)}V${f(yT)}H${f(xa)}Z`,
+    L3:`M${f(xa)} ${f(yT)}H${f(xl)}V${f(eye)}H${f(xa)}Z`,L2:`M0 ${f(eye)}H${f(xl)}V${f(eye+.6*r)}H0Z`,L1:`M0 ${f(eye+.6*r)}H${f(xl)}V${f(chin+.1*r)}H0Z`,
+    R3:`M${f(xb)} ${f(yT)}H${f(xr)}V${f(eye)}H${f(xb)}Z`,R2:`M1000 ${f(eye)}H${f(xr)}V${f(eye+.6*r)}H1000Z`,R1:`M1000 ${f(eye+.6*r)}H${f(xr)}V${f(chin+.1*r)}H1000Z`,
     KL:`M${f(xl-.08*r)} ${f(eye+.3*r)}L${f(cx-.3*r)} ${f(eye+.5*r)}L${f(cx-.24*r)} ${f(chin+.15*r)}L${f(xl)} ${f(chin)}Z`,
     KR:`M${f(xr+.08*r)} ${f(eye+.3*r)}L${f(cx+.3*r)} ${f(eye+.5*r)}L${f(cx+.24*r)} ${f(chin+.15*r)}L${f(xr)} ${f(chin)}Z`,
     C:`M${f(cx-.3*r)} ${f(eye+.78*r)}H${f(cx+.3*r)}L${f(cx+.26*r)} ${f(chin+.22*r)}H${f(cx-.26*r)}Z`,

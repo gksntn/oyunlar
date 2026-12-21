@@ -436,7 +436,7 @@ const SHOPTOOLS={
 /* görünüş: hc saç, bc sakal, skin ten, bald kel bölgeler, len başlangıç uzunlukları */
 const LOOK={
   cemil:{style:'straight',hc:'#c9c9c9',bc:'#d9d9d9',skin:'#f1c7a0',glasses:'rect',bald:['T1','T2','T3'],ear:1,neck:1,brow:'#bdbdbd',
-    len:{L1:4,L2:4,L3:4,R1:4,R2:4,R3:4,B1:4,B2:4,M:6,C:1,KL:1,KR:1}},
+    len:{L1:4,L2:4,L3:4,R1:4,R2:4,R3:4,B1:4,B2:4,M:6,C:0,KL:0,KR:0}},
   riza:{style:'straight',hc:'#4d4844',bc:'#3a3633',skin:'#d6a37b',brow:'#2f2b29',neck:0,
     len:{T1:3,T2:3,T3:3,L1:3,L2:3,L3:3,R1:3,R2:3,R3:3,B1:3,B2:3,M:9,C:2,KL:2,KR:2}},
   haluk:{style:'wavy',hc:'#eeeeee',bc:'#f4f4f4',skin:'#f3cfb0',glasses:'round',bald:['T1','T2','T3'],ear:1,neck:1,brow:'#e6e6e6',
@@ -475,7 +475,8 @@ const PHOTO={
 };
 /* Gemini'den gelen saç/sakal hâlleri (hizalanmış, 1000 birim): h0 kendi saçı, h1 kısa, h2 asker tıraşı, h3 kel, b1 kısa sakal, b0 sinek kaydı */
 const STATES={
-  burak:{geo:{cx:500,top:105,r:170,chin:595,eye:345},has:['h0','h1','h2','h3','b0']}
+  burak:{geo:{cx:500,top:105,r:170,chin:595,eye:345},has:['h0','h1','h2','h3','b0']},
+  cemil:{geo:{cx:500,top:75,r:180,chin:600,eye:328},has:['h0','h1','h2','h3','b1','b0']}
 };
 const PIX=90,PIY=40,PIW=820;
 
@@ -582,7 +583,7 @@ const CAMPAIGN=[
       q:[Q.len(SB,3,3,'Yanlar ve ense 3 numara','kid'),Q.len(['T1','T2','T3'],4,4,'Üst 4 numara','kid')],
       say:['Annesi: Merhaba! Kerem\'in ilk berber tıraşı. Biraz korkuyor da...','Kerem: Annee! Kulağımı keserler mi?!','Annesi: Yanları ve enseyi 3 numara alın, üstü 4 numara olsun. Kıpırdarsa dikkat edin lütfen.']},
     {c:'burak',serv:['trim','beard'],comp:'Sadece uçlar: saç 1-2 numara kısalsın. Sakal ve bıyık 3.',
-      q:[Q.len(['T1','T2','T3','L1','L2','L3','R1','R2','R3'],9,10,'Üst ve yanlar: uçlarından 1-2 numara (9-10 kalsın)','trim'),Q.len(['B1','B2'],10,11,'Arka: uçlarından 1-2 numara (10-11 kalsın)','trim'),Q.len(BEARD,3,3,'Sakal 3 numara','beard'),Q.len(['M'],3,3,'Bıyık 3 numara','beard')],
+      q:[Q.len(HAIR,9,10,'Saç: uçlarından 1-2 numara (9-10 kalsın)','trim'),Q.len(BEARD,3,3,'Sakal 3 numara','beard'),Q.len(['M'],3,3,'Bıyık 3 numara','beard')],
       say:['Selam abi! Turneden geldim, kafam orman gibi.','Bak abi, sadece UÇLARINI al. 1-2 numara, fazlası değil. Saçım benim imzam.','Sakalı ve bıyığı da 3 numara yapalım, sahnede düzgün görünsün.']} ],
   [ {c:'kaan',serv:['cut','neck'],comp:'Yanlar ve ense 3, üst 4. Ense usturayla jilet gibi.',
       q:[Q.len(SB,3,3,'Yanlar ve ense 3 numara','cut'),Q.len(['T1','T2','T3'],4,4,'Üst 4 numara','cut'),Q.neckR()],
@@ -926,8 +927,8 @@ function stateComp(){
   const st=STATES[J.c],g=st.geo,r=g.r,cx=g.cx,eye=g.eye,chin=g.chin,has=k=>st.has.includes(k);
   const xl=cx-.62*r,xr=cx+.62*r,yT=g.top+.55*r,yC=eye-.36*r,f=n=>n.toFixed(1);
   const R={top:`M0 0H1000V${f(yT)}H${f(xr)}V${f(yC)}H${f(xl)}V${f(yT)}H0Z`,
-    L3:`M0 ${f(yT)}H${f(xl)}V${f(eye)}H0Z`,L2:`M0 ${f(eye)}H${f(xl)}V${f(eye+.6*r)}H0Z`,L1:`M0 ${f(eye+.6*r)}H${f(xl)}V1000H0Z`,
-    R3:`M1000 ${f(yT)}H${f(xr)}V${f(eye)}H1000Z`,R2:`M1000 ${f(eye)}H${f(xr)}V${f(eye+.6*r)}H1000Z`,R1:`M1000 ${f(eye+.6*r)}H${f(xr)}V1000H1000Z`,
+    L3:`M0 ${f(yT)}H${f(xl)}V${f(eye)}H0Z`,L2:`M0 ${f(eye)}H${f(xl)}V${f(eye+.6*r)}H0Z`,L1:`M0 ${f(eye+.6*r)}H${f(xl)}V${f(chin+.1*r)}H0Z`,
+    R3:`M1000 ${f(yT)}H${f(xr)}V${f(eye)}H1000Z`,R2:`M1000 ${f(eye)}H${f(xr)}V${f(eye+.6*r)}H1000Z`,R1:`M1000 ${f(eye+.6*r)}H${f(xr)}V${f(chin+.1*r)}H1000Z`,
     KL:`M${f(xl-.08*r)} ${f(eye+.3*r)}L${f(cx-.3*r)} ${f(eye+.5*r)}L${f(cx-.24*r)} ${f(chin+.15*r)}L${f(xl)} ${f(chin)}Z`,
     KR:`M${f(xr+.08*r)} ${f(eye+.3*r)}L${f(cx+.3*r)} ${f(eye+.5*r)}L${f(cx+.24*r)} ${f(chin+.15*r)}L${f(xr)} ${f(chin)}Z`,
     C:`M${f(cx-.3*r)} ${f(eye+.78*r)}H${f(cx+.3*r)}L${f(cx+.26*r)} ${f(chin+.22*r)}H${f(cx-.26*r)}Z`,
@@ -1088,8 +1089,9 @@ function buildTools(){
 }
 function buildBench(){
   E.svg=$('#bsvg');
-  $('#flip').innerHTML=['front','back'].map(v=>`<button type="button" class="vt" id="v-${v}" data-v="${v}">${{front:'Ön',back:'Arka'}[v]}</button>`).join('');
-  $$('#flip [data-v]').forEach(b=>b.onclick=()=>goView(b.dataset.v));
+  J.view='front';
+  $('#flip').innerHTML=`<button type="button" class="vt" id="v-neck">Ense</button>`;
+  $('#v-neck').onclick=()=>{ac();if(T.part)partAct(T.part,'neck');else act(T.tool,'neck');};
   buildTools();$('#drawer').classList.remove('on');T.part=null;setTool('clip',true);
   clearInterval(J.eInt);J.eInt=setInterval(tick,700);
   draw();
@@ -1097,13 +1099,16 @@ function buildBench(){
 function tick(){if(!J)return;if(J.squirm&&!J.calm&&Math.random()<.3)sfx('cry');if(J.wetUntil&&Date.now()>J.wetUntil+100&&!J.dried){J.dried=true;draw();}}
 function draw(){
   if(!J||!E.svg)return;
-  E.svg.innerHTML=DEFS+(J.view==='front'?frontSVG():backSVG())+'<g id="fx" pointer-events="none"></g><g id="hlL" pointer-events="none"></g>';
-  $$('#flip [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===J.view));
+  syncBack();J.view='front';E.svg.innerHTML=DEFS+frontSVG()+'<g id="fx" pointer-events="none"></g><g id="hlL" pointer-events="none"></g>';
+  const nb=$('#v-neck');if(nb){nb.textContent=J.neckR||!J.neck?'Ense ✓':J.foam.N?'Ense (köpüklü)':'Ense';nb.classList.toggle('on',!J.neck);}
   $('#bPanel').textContent='Ayna göster';
   hintBar();
 }
-function goView(v){if(!J||J.view===v)return;sfx('click');J.view=v;draw();refresh();}
-function flip(){goView(J.view==='front'?'back':'front');}
+function goView(){}
+function flip(){}
+/* arka görünüm yok: ense ve arka, yanlarla birlikte kısalır */
+function syncBack(){const L=J.len,mx=(a,b)=>Math.max(a??0,b??0);
+  if(L.B1!=null)L.B1=Math.min(L.B1,mx(L.L1,L.R1));if(L.B2!=null)L.B2=Math.min(L.B2,mx(L.L2,L.R2));if(L.T3!=null&&L.T2!=null)L.T3=Math.min(L.T3,L.T2);}
 
 /* ---- araç ve tarak seçimi ---- */
 function guardBar(){
@@ -1310,12 +1315,12 @@ function renderOrder(){
 let hintUntil=0,toolTipUntil=0;
 const guideOn=()=>!!J&&(J.tut||(S&&S.guide!==false)||Date.now()<hintUntil);
 const vis=c=>{const v=CELLS[c]?CELLS[c].v:(c==='N'||c==='neck'?'back':'front');return v==='both'||v===J.view;};
-const need=v=>J.view!==v?{t:v==='back'?'Arkayı görmek için "Arka" sekmesine bas.':'Yüzü görmek için "Ön" sekmesine bas.',hl:['#v-'+v]}:null;
+const need=()=>null;
 function stepFor(it){
   switch(it.k){
     case 'len':{
       const longC=it.cells.filter(c=>J.len[c]!=null&&J.len[c]>it.to[1]+1e-9);if(!longC.length)return null;
-      const here=longC.filter(vis);if(!here.length)return need(J.view==='front'?'back':'front');
+      const MAPB={B1:['L1','R1'],B2:['L2','R2'],T3:['T2']};let here=longC.filter(vis);if(!here.length)here=[...new Set(longC.flatMap(c=>MAPB[c]||[]))].filter(c=>J.len[c]!=null);if(!here.length)return null;
       const c0=here[0],cur=J.len[c0],tgt=it.to[1];
       const g0=tgt<=.5?0:tgt;
       if(tgt>=5||cur>8||(!S.tools.proclip&&cur-g0>6)){const t=tgt>=5?tgt:Math.max(g0+6,Math.min(8,cur-1));return T.tool!=='sciss'?{t:`Makası seç. ${CELLS[c0].n} şu an ${numTxt(cur)}, ${t} numaraya inecek.`,hl:['#t-sciss',c0]}:{t:`${CELLS[c0].n} bölgesine dokun, her dokunuş 1 numara (${numTxt(cur)} → ${t}).`,hl:[c0]};}
@@ -1333,8 +1338,8 @@ function stepFor(it){
       return {t:'Usturayı seç, köpüklü yerlere dokun.',hl:['#t-razor',...left]};
     }
     case 'ear':{const s=['L','R'].filter(x=>J.ear[x]);if(!s.length)return null;return need('front')||{t:'Çakmağı seç, kıllı kulağa dokun.',hl:['#t-fire',...s.map(x=>'ear'+x)]};}
-    case 'neck':if(!J.neck)return null;return need('back')||(T.tool!=='clip'?{t:'Ense çizgisi için makineyi seç.',hl:['#t-clip']}:T.guard>2?{t:'Makineye 0, 1 ya da 2 numara tarak tak.',hl:['#g-1']}:{t:'Makineyi ensedeki tüylerin üstünden geçir.',hl:['neck']});
-    case 'neckR':if(J.neckR)return null;return need('back')||(J.blade!=='new'&&!J.oldBlade?{t:'Önce usturaya yeni jilet tak: Malzeme rafından jilete dokun.',hl:['#tParts']}:!J.foam.N?{t:'Köpüğü seç, enseye sür.',hl:['#t-foam','neck']}:{t:'Usturayı seç, köpüklü enseye dokun.',hl:['#t-razor','neck']});
+    case 'neck':if(!J.neck)return null;return need('back')||(T.tool!=='clip'?{t:'Ense çizgisi için makineyi seç.',hl:['#t-clip']}:T.guard>2?{t:'Makineye 0, 1 ya da 2 numara tarak tak.',hl:['#g-1']}:{t:'Makineyi ensedeki tüylerin üstünden geçir.',hl:['#v-neck']});
+    case 'neckR':if(J.neckR)return null;return need('back')||(J.blade!=='new'&&!J.oldBlade?{t:'Önce usturaya yeni jilet tak: Malzeme rafından jilete dokun.',hl:['#tParts']}:!J.foam.N?{t:'Köpüğü seç, enseye sür.',hl:['#t-foam','#v-neck']}:{t:'Usturayı seç, köpüklü enseye dokun.',hl:['#t-razor','#v-neck']});
     case 'wash':if(J.washed)return null;return need('front')||{t:'Malzeme rafından şampuanı al, saça dokun.',hl:['#tParts','T2']};
     case 'wax':if(J.wax)return null;return need('front')||{t:'Malzeme rafından wax\'ı al, üst saça dokun.',hl:['#tParts','T2']};
     case 'towel':if(J.towel)return null;return need('front')||{t:'Malzeme rafından sıcak havluyu al, yüzüne dokun.',hl:['#tParts','face']};
@@ -1381,11 +1386,11 @@ function saveNow(){if(J&&S){S.cur=snapJob();save();}}
 const HOWTO=`<ul>
 <li>Müşteriyi dinle, koltuğa buyur et. Sağdaki <b>istek listesi</b> neyin yapılacağını ve şu anki uzunlukları gösterir.</li>
 <li><b>Makine</b>: üstten tarak numarasını seç, saçın üstünden sürükle. Saç o numaraya iner. <b>Makas</b>: her dokunuş 1 numara alır, uzun saç ve kahkül için.</li>
-<li><b>Ön</b> ve <b>Arka</b> sekmeleriyle başı çevir. Ense, arka ve tepe arkadan görünür.</li>
+<li>Ense ve arka, yanlarla birlikte kısalır. Ense çizgisi için alttaki <b>Ense</b> düğmesine makine (0-2 numara) ya da köpük ve ustura ile bas.</li>
 <li><b>Ustura</b>: önce sıcak havlu, sonra <b>köpük</b>, <b>yeni jilet</b>, sonra ustura. Köpüksüz ustura keser, şap taşıyla durdur.</li>
 <li><b>Çakmak</b> kulak kıllarını yakar. Kolonya, şampuan, wax, lolipop ve jilet <b>Malzeme</b> rafında.</li>
 <li>Kısa kesilen saç geri uzamaz! Emin değilsen <b>Ayna göster</b> ile müşteriye sor. Bitince fiyatı söyle, kazık atma.</li></ul>
-<p style="margin:8px 0 0;color:#5b6876">Alttaki turuncu şeritte kalfa Ece sıradaki adımı söyler, parlayan yere dokun (Menü'den kapatabilirsin). Kısayollar: 1-5 aletler, P malzeme, V başı çevir, A ayna.</p>`;
+<p style="margin:8px 0 0;color:#5b6876">Alttaki turuncu şeritte kalfa Ece sıradaki adımı söyler, parlayan yere dokun (Menü'den kapatabilirsin). Kısayollar: 1-5 aletler, P malzeme, A ayna.</p>`;
 const GIFTMSG={simit:'Cemil Amca\'nın simidi tezgâhta, çayın yanına iyi gider.',tea:'Rıza Amca kahvehaneden bir demlik çay yolladı.',book:'Haluk Hoca imzalı şiir kitabını hediye etti.',ball:'Deniz imzalı futbol topunu bıraktı.',drawing:'Kerem senin resmini çizdi! Aynanın kenarına iliştirdin.',borek:'Hatice Teyze\'nin böreği tezgâhta duruyor.',ticket:'Burak\'ın konser biletini aynaya iliştirdin.',sticker:'Kaan\'ın çıkartmasını yazar kasaya yapıştırdın.',moon:'Lilith\'in ay kolyesi aynada asılı.',mug:'Zeynep kanalının kupasını hediye etti!',gamecard:'Efe sana oyun kartı bıraktı.'};
 const dayJobs=()=>S.free?(S.freeJobs||[]):CAMPAIGN[clamp(S.day,1,CAMPAIGN.length)-1];
 
@@ -1449,7 +1454,7 @@ function toBench(d){
   refresh();
   if(J.timed){$('#hTimer').classList.add('on');const tick=()=>{if(!J)return;const rem=J.timed-(Date.now()-J.t0)/1000,a=Math.abs(rem);const t=`${Math.floor(a/60)}:${String(Math.floor(a%60)).padStart(2,'0')}`;$('#hTimer').textContent=rem>=0?'Süre '+t:'Gecikme +'+t;};tick();J.tInt=setInterval(tick,500);toast('Süre başladı! Toplantıya yetiştir.','warn');}
   if(S.day===1&&S.jobIdx===0&&!J.tut)0;
-  if(J.tut)modal('İlk müşterin!','<div style="display:flex;gap:14px;align-items:center;margin-bottom:8px"><div style="width:90px;height:102px;flex:none;border-radius:12px;overflow:hidden;background:#e9e2d6">'+portrait('usta','happy')+'</div><p style="margin:0">"Ben Almanya\'daki berber yarışmasına gidiyorum evlat. Dükkân altı gün sana emanet! Kalfam Ece sana yardım edecek. Kısa kesilen saç geri uzamaz, unutma!" <b>Kemal Usta</b></p></div><ul><li>Soldan bir <b>alet</b> seç. Makinede üstten <b>tarak numarasını</b> seçip saçın üstünden sürükle.</li><li>Sağdaki <b>istek listesi</b> her bölgenin şu anki numarasını gösterir.</li><li>Alttaki <b>turuncu şeritte</b> Ece sıradaki adımı söyler, parlayan yerlere dokun. <b>Ön / Arka</b> ile başı çevir.</li></ul>',[{t:'Başlayalım!',v:1,c:'y'}]);
+  if(J.tut)modal('İlk müşterin!','<div style="display:flex;gap:14px;align-items:center;margin-bottom:8px"><div style="width:90px;height:102px;flex:none;border-radius:12px;overflow:hidden;background:#e9e2d6">'+portrait('usta','happy')+'</div><p style="margin:0">"Ben Almanya\'daki berber yarışmasına gidiyorum evlat. Dükkân altı gün sana emanet! Kalfam Ece sana yardım edecek. Kısa kesilen saç geri uzamaz, unutma!" <b>Kemal Usta</b></p></div><ul><li>Soldan bir <b>alet</b> seç. Makinede üstten <b>tarak numarasını</b> seçip saçın üstünden sürükle.</li><li>Sağdaki <b>istek listesi</b> her bölgenin şu anki numarasını gösterir.</li><li>Alttaki <b>turuncu şeritte</b> Ece sıradaki adımı söyler, parlayan yerlere dokun. Ense için alttaki <b>Ense</b> düğmesi.</li></ul>',[{t:'Başlayalım!',v:1,c:'y'}]);
 }
 
 /* ---- teslim ---- */
@@ -1461,7 +1466,7 @@ async function tryDeliver(){
   if(ok)deliver();
 }
 function evaluate(){
-  const j=J,c=CUST[j.c];
+  syncBack();const j=J,c=CUST[j.c];
   const st=j.q.map(it=>({it,s:itemState(it)}));
   const short=st.filter(x=>x.s==='short'),long=st.filter(x=>x.s==='long');
   const rc=ruinedCells(),openNick=j.nicks.some(n=>!n.ok);
@@ -1671,7 +1676,6 @@ function init(hot){
     if(!$('#sc-bench').classList.contains('on')||!J)return;
     if(/^[1-9]$/.test(e.key)){const t=TOOLS[+e.key-1];if(t)setTool(t[0]);}
     else if(e.key==='p'||e.key==='P')toggleDrawer();
-    else if(e.key==='v'||e.key==='V')flip();
     else if(e.key==='a'||e.key==='A')closePanel();
     else if(e.key==='Escape'){setPart(null);$('#drawer').classList.remove('on');}
   });

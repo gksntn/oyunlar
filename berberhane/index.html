@@ -473,6 +473,10 @@ const PHOTO={
   zeynep:{front:{img:'faces/zeynep_front.webp',cx:500,top:105,r:182,chin:751}},
   efe:{front:{img:'faces/efe_front.webp',cx:500,top:105,r:182,chin:633}}
 };
+/* Gemini'den gelen saç/sakal hâlleri (hizalanmış, 1000 birim): h0 kendi saçı, h1 kısa, h2 asker tıraşı, h3 kel, b1 kısa sakal, b0 sinek kaydı */
+const STATES={
+  burak:{geo:{cx:500,top:105,r:170,chin:595,eye:345},has:['h0','h1','h2','h3','b0']}
+};
 const PIX=90,PIY=40,PIW=820;
 
 /* istek kalemleri
@@ -906,16 +910,43 @@ function nickSVG(){const P={front:{KL:[405,470],C:[500,545],KR:[595,470],M:[530,
   return J.nicks.map(n=>{const p=P[n.c];if(!p)return '';return `<path d="M${p[0]-10} ${p[1]}l20 4" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>${n.ok?'':`<path d="M${p[0]+4} ${p[1]+6}q-5 9 0 12q5-3 0-12z" fill="#e5484d"/>`}`;}).join('');}
 
 /* ---- fotoğraf modu: çizim koordinatlarını kel portreye oturt ---- */
-function pgeo(){const P=PHOTO[J.c]&&PHOTO[J.c][J.view==='back'?'back':'front'];if(!P)return null;
+function pgeo(){const ST=J.view==='front'&&STATES[J.c];const P=ST?Object.assign({img:`faces/${J.c}_h0.webp`},ST.geo):PHOTO[J.c]&&PHOTO[J.c][J.view==='back'?'back':'front'];if(!P)return null;
   const K=PIW/1000,s=P.r/150,cy=P.top+P.r,sy=P.chin?(P.chin-cy)/230:s;
   const a=K*s,e=PIX+K*P.cx-a*500;
   const cy2=P.chin+60,w=P.r*.55,M=(x,y)=>f1(PIX+x*K)+' '+f1(PIY+y*K);
   const capeD=`M${M(500-w,cy2)}Q${M(500,cy2+30)} ${M(500+w,cy2)}L${M(500+w+50,cy2+22)}Q${M(880,cy2+60)} ${M(960,cy2+270)}L${M(960,1100)}L${M(40,1100)}L${M(40,cy2+270)}Q${M(120,cy2+60)} ${M(500-w-50,cy2+22)}Z`;
   const cape=`<clipPath id="capeC"><path d="${capeD}"/></clipPath><path d="${capeD}" fill="#f4f6f8" stroke="#2b2420" stroke-width="3"/><g clip-path="url(#capeC)" stroke="#5f7fb0" stroke-width="5">${Array.from({length:30},(_,i)=>`<path d="M${f1(PIX+(40+i*32)*K)} ${f1(PIY+cy2*K)}V900"/>`).join('')}</g><path d="M${M(500-w,cy2)}Q${M(500,cy2+30)} ${M(500+w,cy2)}L${M(500+w+8,cy2+26)}Q${M(500,cy2+62)} ${M(500-w-8,cy2+26)}Z" fill="#fbfcfd" stroke="#2b2420" stroke-width="3"/>`;
-  return {P,img:`<image href="${P.img}" x="${PIX}" y="${PIY}" width="${PIW}" height="${PIW}"/>${cape}`,
+  return {P,st:ST,img:`<image href="${P.img}" x="${PIX}" y="${PIY}" width="${PIW}" height="${PIW}"/>${ST?'':cape}`,
     U:`matrix(${a.toFixed(4)} 0 0 ${a.toFixed(4)} ${e.toFixed(2)} ${(PIY+K*cy-a*330).toFixed(2)})`,
     Lw:`matrix(${a.toFixed(4)} 0 0 ${(K*sy).toFixed(4)} ${e.toFixed(2)} ${(PIY+K*cy-K*sy*330).toFixed(2)})`,
     up:(x,y)=>[e+a*x,PIY+K*cy-a*330+a*y],lo:(x,y)=>[e+a*x,PIY+K*cy-K*sy*330+K*sy*y]};}
+
+/* ---- gerçek resimlerle saç/sakal: bölge bölge hâl resimleri arasında geçiş ---- */
+function stateComp(){
+  const st=STATES[J.c],g=st.geo,r=g.r,cx=g.cx,eye=g.eye,chin=g.chin,has=k=>st.has.includes(k);
+  const xl=cx-.62*r,xr=cx+.62*r,yT=g.top+.55*r,yC=eye-.36*r,f=n=>n.toFixed(1);
+  const R={top:`M0 0H1000V${f(yT)}H${f(xr)}V${f(yC)}H${f(xl)}V${f(yT)}H0Z`,
+    L3:`M0 ${f(yT)}H${f(xl)}V${f(eye)}H0Z`,L2:`M0 ${f(eye)}H${f(xl)}V${f(eye+.6*r)}H0Z`,L1:`M0 ${f(eye+.6*r)}H${f(xl)}V1000H0Z`,
+    R3:`M1000 ${f(yT)}H${f(xr)}V${f(eye)}H1000Z`,R2:`M1000 ${f(eye)}H${f(xr)}V${f(eye+.6*r)}H1000Z`,R1:`M1000 ${f(eye+.6*r)}H${f(xr)}V1000H1000Z`,
+    KL:`M${f(xl-.08*r)} ${f(eye+.3*r)}L${f(cx-.3*r)} ${f(eye+.5*r)}L${f(cx-.24*r)} ${f(chin+.15*r)}L${f(xl)} ${f(chin)}Z`,
+    KR:`M${f(xr+.08*r)} ${f(eye+.3*r)}L${f(cx+.3*r)} ${f(eye+.5*r)}L${f(cx+.24*r)} ${f(chin+.15*r)}L${f(xr)} ${f(chin)}Z`,
+    C:`M${f(cx-.3*r)} ${f(eye+.78*r)}H${f(cx+.3*r)}L${f(cx+.26*r)} ${f(chin+.22*r)}H${f(cx-.26*r)}Z`,
+    M:`M${f(cx-.4*r)} ${f(eye+.55*r)}H${f(cx+.4*r)}V${f(eye+.82*r)}H${f(cx-.4*r)}Z`};
+  /* her bölge en yakın hâle oturur; aynı hâldeki bölgeler tek maskede birleşir (dikiş izi olmasın) */
+  const near=(S,v)=>{let best=S[0];for(const x of S)if(Math.abs(x.v-v)<Math.abs(best.v-v)-1e-9)best=x;return best.k;};
+  const hairS=O=>[{v:O,k:'h0'},...(has('h1')&&O>4.5?[{v:4,k:'h1'}]:[]),...(has('h2')?[{v:1,k:'h2'}]:[]),...(has('h3')?[{v:0,k:'h3'}]:[])];
+  const beardS=O=>[{v:O,k:'h0'},...(has('b1')&&O>3.5?[{v:3,k:'b1'}]:[]),...(has('b0')?[{v:0,k:'b0'}]:[])];
+  const use={};const add=(k,reg)=>{if(k==='h0')return;(use[k]=use[k]||[]).push(R[reg]);};
+  const tv=['T1','T2'].filter(c=>J.len[c]!=null);
+  if(tv.length){const v=tv.reduce((a,c)=>a+J.len[c],0)/tv.length,O=tv.reduce((a,c)=>a+J.orig[c],0)/tv.length;add(near(hairS(O),v),'top');}
+  for(const c of ['L3','L2','L1','R3','R2','R1'])if(J.len[c]!=null)add(near(hairS(J.orig[c]),J.len[c]),c);
+  const hairK=Object.keys(use);
+  for(const c of ['KL','KR','C','M'])if(J.orig[c]>0)add(near(beardS(J.orig[c]),J.len[c]),c);
+  const order=[...new Set([...hairK,...Object.keys(use)])];
+  const masks=order.map(k=>`<mask id="rg_${k}" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="1200"><g filter="url(#rgBlur)">${use[k].map(d=>`<path d="${d}" fill="#fff"/>`).join('')}</g></mask>`).join('');
+  const out=order.map(k=>`<image href="faces/${J.c}_${k}.webp" x="0" y="0" width="1000" height="1000" mask="url(#rg_${k})"/>`).join('');
+  return {defs:`<filter id="rgBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(r*.07).toFixed(1)}"/></filter>${masks}`,layers:`<g transform="translate(${PIX} ${PIY}) scale(${PIW/1000})">${out}</g>`};
+}
 
 /* ---- ön görünüm ---- */
 function frontSVG(){
@@ -988,6 +1019,10 @@ function frontSVG(){
   const hairTopP=`${bands(SA,HF)}${bands(SV,HF)}${side('L')}${side('R')}${temple('L')}${temple('R')}`;
   const hairTop=`${bands(SA,HF)}${bands(SV,HF)}<path d="${strands}" stroke="${dk}" stroke-width="${PH?1.4:2}" opacity="${PH?.45:.3}" fill="none"/>${PH?`<path d="${strands}" stroke="${shade(hc,.35)}" stroke-width="1" opacity=".25" fill="none" transform="translate(3 1)"/>`:''}${outline}${side('L')}${side('R')}`;
   const G=pgeo();
+  if(G&&G.st){const C=stateComp();
+    return `<g id="vFront"><defs>${C.defs}</defs><rect width="1000" height="852" fill="#e1e3e4"/><g${sq}>${G.img}${C.layers}
+<g transform="${G.Lw}">${earHair('L')}${earHair('R')}${foams}${nickSVG()}${sparkle}</g><g transform="${G.U}">${wet}</g>
+</g><g transform="${G.Lw}">${hitsFace()}</g><g transform="${G.U}">${hitsHair()}</g><g transform="${G.Lw}">${hitsEars()}</g></g>`;}
   if(G){
     const defs=`<defs>${hairDefs()}
 <mask id="mouthM" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="900"><rect width="1000" height="900" fill="#fff"/><ellipse cx="500" cy="489" rx="${40+L('M')*1.5}" ry="11" fill="#000"/></mask></defs>`;

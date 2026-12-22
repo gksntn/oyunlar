@@ -480,7 +480,7 @@ const STATES={
   riza:{geo:{cx:489,top:74,r:186,chin:612,eye:312},has:['h0','h1','h2','h3','b0']},
   deniz:{geo:{cx:497,top:77,r:169,chin:577,eye:335},has:['h0','h1','h2','h3']},
   kaan:{geo:{cx:526,top:87,r:189,chin:612,eye:360},has:['h0','h1','h2','h3','b0']},
-  lilith:{geo:{cx:525,top:50,r:187,chin:519,eye:306},has:['h0','h1']}
+  lilith:{geo:{cx:514,top:65,r:174,chin:649,eye:375},has:['h0','h1','h2','h3'],long:1}
 };
 const PIX=90,PIY=40,PIW=820;
 
@@ -932,8 +932,8 @@ function stateComp(){
   const xl=cx-.62*r,xr=cx+.62*r,yT=g.top+.55*r,yC=eye-.36*r,f=n=>n.toFixed(1);
   const xa=Math.max(0,cx-1.5*r),xb=Math.min(1000,cx+1.5*r);
   const R={top:`M${f(xa)} 0H${f(xb)}V${f(yT)}H${f(xr)}V${f(yC)}H${f(xl)}V${f(yT)}H${f(xa)}Z`,
-    L3:`M${f(xa)} ${f(yT)}H${f(xl)}V${f(eye)}H${f(xa)}Z`,L2:`M0 ${f(eye)}H${f(xl)}V${f(eye+.6*r)}H0Z`,L1:`M0 ${f(eye+.6*r)}H${f(xl)}V${f(chin+.1*r)}H0Z`,
-    R3:`M${f(xb)} ${f(yT)}H${f(xr)}V${f(eye)}H${f(xb)}Z`,R2:`M1000 ${f(eye)}H${f(xr)}V${f(eye+.6*r)}H1000Z`,R1:`M1000 ${f(eye+.6*r)}H${f(xr)}V${f(chin+.1*r)}H1000Z`,
+    L3:`M${f(xa)} ${f(yT)}H${f(xl)}V${f(eye)}H${f(xa)}Z`,L2:`M0 ${f(eye)}H${f(xl)}V${f(eye+.6*r)}H0Z`,L1:st.long?`M0 ${f(eye+.6*r)}H${f(cx-.5*r)}V${f(chin-.2*r)}H${f(cx)}V1000H0Z`:`M0 ${f(eye+.6*r)}H${f(xl)}V${f(chin+.1*r)}H0Z`,
+    R3:`M${f(xb)} ${f(yT)}H${f(xr)}V${f(eye)}H${f(xb)}Z`,R2:`M1000 ${f(eye)}H${f(xr)}V${f(eye+.6*r)}H1000Z`,R1:st.long?`M1000 ${f(eye+.6*r)}H${f(cx+.5*r)}V${f(chin-.2*r)}H${f(cx)}V1000H1000Z`:`M1000 ${f(eye+.6*r)}H${f(xr)}V${f(chin+.1*r)}H1000Z`,
     KL:`M${f(xl-.08*r)} ${f(eye+.3*r)}L${f(cx-.3*r)} ${f(eye+.5*r)}L${f(cx-.24*r)} ${f(chin+.15*r)}L${f(xl)} ${f(chin)}Z`,
     KR:`M${f(xr+.08*r)} ${f(eye+.3*r)}L${f(cx+.3*r)} ${f(eye+.5*r)}L${f(cx+.24*r)} ${f(chin+.15*r)}L${f(xr)} ${f(chin)}Z`,
     C:`M${f(cx-.3*r)} ${f(eye+.78*r)}H${f(cx+.3*r)}L${f(cx+.26*r)} ${f(chin+.22*r)}H${f(cx-.26*r)}Z`,

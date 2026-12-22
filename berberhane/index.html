@@ -484,7 +484,9 @@ const STATES={
   haluk:{geo:{cx:484,top:188,r:166,chin:681,eye:444},has:['h0','h1','h3','b1']},
   kerem:{geo:{cx:480,top:44,r:230,chin:644,eye:381},has:['h0','h1','h2']},
   efe:{geo:{cx:495,top:100,r:200,chin:600,eye:362},has:['h0','h2','h3']},
-  mert:{geo:{cx:525,top:35,r:212,chin:556,eye:337},has:['h0','h1','h2','h3']}
+  mert:{geo:{cx:525,top:35,r:212,chin:556,eye:337},has:['h0','h1','h2','h3']},
+  zeynep:{geo:{cx:519,top:69,r:181,chin:537,eye:344},has:['h0','h1','h2','h3'],long:1,
+    hv:{top:[{v:12,k:'h1'},{v:6,k:'h3'}],side:[{v:12.5,k:'h2'},{v:6,k:'h3'}]}}
 };
 const PIX=90,PIY=40,PIW=820;
 
@@ -944,12 +946,12 @@ function stateComp(){
     M:`M${f(cx-.4*r)} ${f(eye+.55*r)}H${f(cx+.4*r)}V${f(eye+.82*r)}H${f(cx-.4*r)}Z`};
   /* her bölge en yakın hâle oturur; aynı hâldeki bölgeler tek maskede birleşir (dikiş izi olmasın) */
   const near=(S,v)=>{let best=S[0];for(const x of S)if(Math.abs(x.v-v)<Math.abs(best.v-v)-1e-9)best=x;return best.k;};
-  const hairS=O=>[{v:O,k:'h0'},...(has('h1')&&O>4.5?[{v:4,k:'h1'}]:[]),...(has('h2')?[{v:1,k:'h2'}]:[]),...(has('h3')?[{v:0,k:'h3'}]:[])];
+  const hairS=(O,g)=>st.hv?[{v:O,k:'h0'},...st.hv[g].filter(x=>x.v<O&&has(x.k))]:[{v:O,k:'h0'},...(has('h1')&&O>4.5?[{v:4,k:'h1'}]:[]),...(has('h2')?[{v:1,k:'h2'}]:[]),...(has('h3')?[{v:0,k:'h3'}]:[])];
   const beardS=O=>[{v:O,k:'h0'},...(has('b1')&&O>3.5?[{v:3,k:'b1'}]:[]),...(has('b0')?[{v:0,k:'b0'}]:[])];
   const use={};const add=(k,reg)=>{if(k==='h0')return;(use[k]=use[k]||[]).push(R[reg]);};
   const tv=['T1','T2'].filter(c=>J.len[c]!=null);
-  if(tv.length){const v=tv.reduce((a,c)=>a+J.len[c],0)/tv.length,O=tv.reduce((a,c)=>a+J.orig[c],0)/tv.length;add(near(hairS(O),v),'top');}
-  for(const c of ['L3','L2','L1','R3','R2','R1'])if(J.len[c]!=null)add(near(hairS(J.orig[c]),J.len[c]),c);
+  if(tv.length){const v=tv.reduce((a,c)=>a+J.len[c],0)/tv.length,O=tv.reduce((a,c)=>a+J.orig[c],0)/tv.length;add(near(hairS(O,'top'),v),'top');}
+  for(const c of ['L3','L2','L1','R3','R2','R1'])if(J.len[c]!=null)add(near(hairS(J.orig[c],'side'),J.len[c]),c);
   const hairK=Object.keys(use);
   for(const c of ['KL','KR','C','M'])if(J.orig[c]>0)add(near(beardS(J.orig[c]),J.len[c]),c);
   const order=[...new Set([...hairK,...Object.keys(use)])];

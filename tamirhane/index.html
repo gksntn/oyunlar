@@ -136,7 +136,7 @@ html,body{-webkit-touch-callout:none;touch-action:manipulation}img{-webkit-user-
 #tools{position:absolute;left:0;top:44px;bottom:0;width:92px;background:var(--cr);border-right:2px solid var(--ln);display:flex;flex-direction:column;gap:3px;padding:6px 6px}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;padding:3px 2px;border-radius:10px;background:transparent;color:var(--ink);box-shadow:none;font-size:12px;font-weight:600;line-height:1.05;position:relative}
 .tb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tb.on{background:var(--y);box-shadow:inset 0 0 0 2px var(--ink)}
+.tb.on{background:#dbe8ff;color:#123a73;box-shadow:inset 0 0 0 3px #2b5fa8}
 .tb.lock{opacity:.55}
 .tb .k{position:absolute;top:2px;left:5px;font-size:10px;color:var(--mu)}
 #tParts{margin-top:auto;background:var(--b1);color:#fff;min-height:50px}
@@ -155,6 +155,7 @@ html,body{-webkit-touch-callout:none;touch-action:manipulation}img{-webkit-user-
 #mDial{width:64px;height:64px;border-radius:50%;background:#2b2f36;margin:6px auto 0;position:relative;border:4px solid #4a505a}
 #mDial::after{content:"";position:absolute;left:28px;top:4px;width:4px;height:24px;background:var(--y);border-radius:2px}
 #drawer{position:absolute;left:8px;top:8px;width:330px;max-height:470px;overflow:auto;background:var(--pp);border:3px solid var(--ink);border-radius:14px;padding:10px;display:none;z-index:5;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#drawer .pr.pulse{background:#fff3c4;outline:3px solid #f5b800;border-radius:12px}
 #drawer.on{display:block}
 #drawer h4{margin:0 0 6px;font-size:15px}
 .pr{display:flex;align-items:center;gap:8px;padding:5px;border-radius:10px;cursor:pointer}
@@ -1372,10 +1373,10 @@ function setPart(p){
   else setTool(T.tool||'hand',true);
   refresh();
 }
-function toggleDrawer(){const d=$('#drawer');if(d.classList.contains('on')){d.classList.remove('on');return;}renderDrawer();d.classList.add('on');sfx('click');}
+function toggleDrawer(){const d=$('#drawer');if(d.classList.contains('on')){d.classList.remove('on');hintBar();return;}renderDrawer();d.classList.add('on');sfx('click');hintBar();}
 function renderDrawer(){
   const d=$('#drawer');
-  d.innerHTML='<h4>Parça çekmecesi</h4>'+Object.keys(PARTS).map(p=>`<div class="pr${T.part===p?' on':''}" data-p="${p}" role="button" tabindex="0">${pico(p)}<span class="nm">${PARTS[p].n}</span><span class="st">Stok: ${S.inv[p]}</span></div>`).join('')+'<p style="font-size:12.5px;color:#5b6876;margin:6px 2px 0">Parçayı seç, sonra laptopta yerine dokun. Stok bitince acil sipariş verebilirsin (1,5 kat fiyat).</p>';
+  d.innerHTML='<h4>Parça çekmecesi</h4>'+Object.keys(PARTS).map(p=>`<div class="pr${T.part===p?' on':''}" id="pr-${p}" data-p="${p}" role="button" tabindex="0">${pico(p)}<span class="nm">${PARTS[p].n}</span><span class="st">Stok: ${S.inv[p]}</span></div>`).join('')+'<p style="font-size:12.5px;color:#5b6876;margin:6px 2px 0">Parçayı seç, sonra laptopta yerine dokun. Stok bitince acil sipariş verebilirsin (1,5 kat fiyat).</p>';
   $$('#drawer .pr').forEach(el=>el.onclick=()=>setPart(T.part===el.dataset.p?null:el.dataset.p));
 }
 async function emergency(p){
@@ -1838,7 +1839,7 @@ function nextStep(){
     const sc=unf.find(f=>f.id==='screen');
     if(sc){if(!sc.found)return {t:'Müşterinin şikâyetini düşün. '+FAULTS.screen.find,hl:['#t-magnifier','screen']};
       if(j.adapter)return {t:'Ekranı değiştirmeden önce şarj kablosunu laptoptan çıkar (kabloya dokun).',hl:['plug']};
-      return {t:FAULTS.screen.fix,hl:['#tParts','screen']};}
+      return {t:FAULTS.screen.fix,hl:['#tParts','#pr-screen','screen']};}
     const vir=unf.find(f=>f.id==='virus');
     const needDiag=vir||unf.find(f=>!f.found&&(f.id==='ram'||f.id==='disk'));
     if(needDiag&&(j.opened||vir)){
@@ -1863,7 +1864,7 @@ function nextStep(){
   }
   const found=unf.filter(f=>f.found);
   if(j.batCon&&unf.length)return {t:'Önce güvenlik! Bataryanın üstündeki "ÇEK" yazan siyah banda dokunup batarya kablosunu çıkar.',hl:['batconn']};
-  if(found.length){const f=found[0];const map={dust:['#t-brush','fan'],paste:j.hsOn?['#t-screwdriver','heatsink']:j.paste==='new'?['cpu']:['#tParts','cpu'],battery:['#tParts','battery'],dcjack:['#t-solder','dcjack'],disk:['#tParts','disk'],ram:['#tParts','ram'+f.slot],liquid:['#tParts','kbconn'],fan:['#tParts','fan'],wifi:['#t-hand','wifi'],cmos:['#tParts','cmos'],screen:['#bFlip'],virus:['#bFlip']};
+  if(found.length){const f=found[0];const map={dust:['#t-brush','fan'],paste:j.hsOn?['#t-screwdriver','heatsink']:j.paste==='new'?['cpu']:['#tParts','#pr-paste','cpu'],battery:['#tParts','#pr-battery','battery'],dcjack:['#t-solder','dcjack'],disk:['#tParts','#pr-ssd','disk'],ram:['#tParts','#pr-ram','ram'+f.slot],liquid:['#tParts','#pr-alcohol','kbconn'],fan:['#tParts','#pr-fan','fan'],wifi:['#t-hand','wifi'],cmos:['#tParts','#pr-cmos','cmos'],screen:['#bFlip'],virus:['#bFlip']};
     let t=FAULTS[f.id].fix;if(f.id==='screen')t='Ekran ön taraftan değişir: laptopu çevir.';if(f.id==='virus')t='Virüs, teşhis USB\'siyle temizlenir: laptopu çevir.';if(f.id==='dust'&&j.dust<1)t+=` Temizlenen: %${Math.min(99,Math.round((1-j.dust)/.9*100))}`;if(f.id==='paste'&&j.paste==='new')t='Macun taze. Tornavidayla işlemciye dokunup soğutucuyu geri tak.';return {t,hl:map[f.id]||[]};}
   if(unf.length){const f=unf[0];const map={dust:['#t-magnifier','fan'],paste:['#t-thermal','heatsink'],battery:['#t-magnifier','battery'],dcjack:['#t-multimeter','dcjack'],disk:['#t-diag'],ram:['#t-diag'],liquid:['#t-magnifier','kbconn'],fan:['#t-hand','fan'],wifi:['#t-magnifier','wifi'],cmos:['#t-multimeter','cmos'],screen:['#bFlip'],virus:['#bFlip']};
     if(f.id==='screen'||f.id==='virus')return {t:'Müşterinin şikâyetini düşün. '+FAULTS[f.id].find+' Bunun için laptopu çevir.',hl:map[f.id]};
@@ -1884,7 +1885,7 @@ function highlight(list){
   $$('.pulse').forEach(e=>e.classList.remove('pulse'));
   const g=$('#hlL');if(!g)return;let s='';
   for(const k of list||[]){
-    if(k.startsWith('#')){if(k==='#t-'+T.tool&&!T.part)continue;if(k==='#tParts'&&(T.part||($('#drawer')&&$('#drawer').classList.contains('on'))))continue;const e=$(k);e&&e.classList.add('pulse');continue;}
+    if(k.startsWith('#')){if(k==='#t-'+T.tool&&!T.part)continue;if(k.startsWith('#pr-')&&T.part===k.slice(4))continue;if(k==='#tParts'&&$('#drawer')&&$('#drawer').classList.contains('on'))continue;if(k==='#tParts'&&T.part&&list.includes('#pr-'+T.part))continue;const e=$(k);e&&e.classList.add('pulse');continue;}
     let b=BOX[k];
     if(k==='disk'&&!J.hdd)b=[596,262,206,60];
     if(k.startsWith('screw')){const [x,y]=SCREWS[+k.slice(5)];b=[x-18,y-18,36,36];}

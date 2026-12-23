@@ -389,6 +389,7 @@ P.push(
  [/^(.+?) bölgesine dokun, her dokunuş 1 numara \((\S+) → (\d+)\)\.$/g,m=>T(`Tap the ${sg(m[1]).toLowerCase()}, each tap is one step (${m[2]} → ${m[3]}).`,`Tippe auf ${sg(m[1])}, jedes Tippen eine Stufe (${m[2]} → ${m[3]}).`)],
  [/^Makineyi (\d+) numaraya ayarla\.$/g,m=>T(`Set the clipper to ${m[1]}.`,`Stell die Maschine auf ${m[1]}.`)],
  [/^(.+?) acil alındı \(−(.+?)\)\.$/g,m=>T(`${sg(m[1])} bought urgently (−${m[2]}).`,`${sg(m[1])} dringend gekauft (−${m[2]}).`)],
+ [/^Bu tam istediğim gibi: (.+)\.$/g,m=>T(`That's just how I wanted it: ${sg(m[1])}.`,`Genau so wollte ich es: ${sg(m[1])}.`)],
  [/^Biraz daha: (.+) \(şu an (.+?)\)\.$/g,m=>T(`A bit more: ${sg(m[1])} (now ${sg(m[2])}).`,`Noch etwas: ${sg(m[1])} (jetzt ${sg(m[2])}).`)],
  [/^(.+)! Ne yaptın\?!$/g,m=>T(`${sg(m[1])}! What have you done?!`,`${sg(m[1])}! Was hast du gemacht?!`)],
  [/^Elinde: (.+)$/g,m=>T(`In hand: ${sg(m[1])}`,`In der Hand: ${sg(m[1])}`)]
@@ -1261,9 +1262,15 @@ async function newBlade(){
 
 /* ---- dokunma ve sürükleme ---- */
 function hitAt(e){const el=document.elementFromPoint(e.clientX,e.clientY);const t=el&&el.closest&&el.closest('[data-c]');return t?{c:t.dataset.c,i:t.dataset.i||null}:null;}
+/* kulak ile saç iç içe: çakmak kulağa, makine ve makas saça gider */
+function fixHit(h){if(!h||T.part)return h;
+  if(T.tool==='fire'&&h.c==='cell'&&J.look.ear&&/^[LR][12]$/.test(h.i))return {c:'ear',i:h.i[0]};
+  if((T.tool==='clip'||T.tool==='sciss')&&h.c==='ear')return {c:'cell',i:h.i+'1'};
+  return h;}
+const GRP=i=>i==='M'?'M':/^(KL|KR|C)$/.test(i)?'beard':'hair';
 function onDown(e){
   if(!J||e.button>0)return;ac();
-  const h=hitAt(e);PD={done:new Set()};
+  const h=fixHit(hitAt(e));PD={done:new Set(),g:h&&h.c==='cell'?GRP(h.i):null};
   try{E.svg.setPointerCapture&&E.svg.releasePointerCapture&&E.svg.releasePointerCapture(e.pointerId);}catch(_){}
   if(!h)return;
   if(T.part)return partAct(T.part,h.c,h.i);
@@ -1272,7 +1279,8 @@ function onDown(e){
 }
 function onMove(e){
   if(!PD||!J||T.part||T.tool!=='clip')return;
-  const h=hitAt(e);if(!h)return;
+  const h=fixHit(hitAt(e));if(!h)return;
+  if(h.c==='cell'){const g=GRP(h.i);if(!PD.g)PD.g=g;if(g!==PD.g)return;} /* saçtan sakala, sakaldan bıyığa kayınca kesmez */
   const key=h.c==='cell'?h.i:h.c;if(PD.done.has(key))return;PD.done.add(key);
   if(h.c==='cell'||h.c==='neck')act('clip',h.c,h.i,true);
 }
@@ -1399,6 +1407,7 @@ function mirrorLines(){
   if(rc.length)out.push('Bir dakika, buraya dokunmanı istemedim: '+rc.map(x=>CELLS[x].n).join(', ')+'!');
   todo.forEach(it=>{if(it.k==='len')out.push(`Biraz daha: ${it.n} (şu an ${lenTxt(it)}).`);else out.push('Bir de: '+it.n+'.');});
   if(J.nicks.some(n=>!n.ok))out.push('Kanıyor mu bu? Bir şap taşı sürsene.');
+  if(!bad.length&&!rc.length&&todo.length)J.q.filter(it=>it.k==='len'&&itemState(it)==='ok').slice(0,2).reverse().forEach(it=>out.unshift(`Bu tam istediğim gibi: ${it.n}.`));
   if(!out.length)out.push(c.kid?'Çok güzel olmuş!':'Tamamdır, ellerine sağlık!');
   return {out,ok:!bad.length&&!todo.length&&!rc.length,bad:bad.length+rc.length>0};
 }

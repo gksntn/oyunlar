@@ -498,13 +498,14 @@ const STATES={
   riza:{geo:{cx:489,top:74,r:186,chin:612,eye:312},has:['h0','h1','h2','h3','b0']},
   deniz:{geo:{cx:497,top:77,r:169,chin:577,eye:335},has:['h0','h1','h2','h3']},
   kaan:{geo:{cx:526,top:87,r:189,chin:612,eye:360},has:['h0','h1','h2','h3','b0']},
-  lilith:{geo:{cx:514,top:52,r:174,chin:519,eye:300},has:['h0','h1','h2','h3'],long:1},
+  lilith:{geo:{cx:514,top:52,r:174,chin:519,eye:300},has:['h0','f1','h1','h2','h3'],long:1,fr:1,
+    hv:{top:[{v:15,k:'f1'},{v:4,k:'h1'},{v:1,k:'h2'},{v:0,k:'h3'}],side:[{v:4,k:'h1'},{v:1,k:'h2'},{v:0,k:'h3'}]}},
   haluk:{geo:{cx:484,top:188,r:166,chin:681,eye:444},has:['h0','h1','h3','b1']},
   kerem:{geo:{cx:480,top:44,r:230,chin:644,eye:381},has:['h0','h1','h2']},
   efe:{geo:{cx:495,top:100,r:200,chin:600,eye:362},has:['h0','h2','h3']},
   mert:{geo:{cx:525,top:35,r:212,chin:556,eye:337},has:['h0','h1','h2','h3']},
   zeynep:{geo:{cx:519,top:101,r:170,chin:537,eye:344},has:['h0','h1','h2','h3'],long:1,
-    hv:{top:[{v:12,k:'h1'},{v:6,k:'h3'}],side:[{v:12.5,k:'h2'},{v:6,k:'h3'}]}}
+    hv:{top:[{v:12,k:'h1'},{v:6,k:'h3'}],side:[{v:12.5,k:'h2'},{v:6,k:'h3'}]},ex:{happy:'xh',angry:'xa',angry_h1:'xa1'}}
 };
 const PIX=90,PIY=40,PIW=820;
 
@@ -1126,7 +1127,7 @@ function frontSVG(){
   if(G&&G.st){
     return `<g id="vFront"><g${sq}>
 <g transform="${G.Lw}">${earHair('L')}${earHair('R')}${foams}${nickSVG()}${sparkle}</g><g transform="${G.U}">${wet}</g>
-</g><g transform="${G.Lw}">${hitsFace()}</g><g transform="${G.U}">${hitsHair()}</g><g transform="${G.Lw}">${hitsEars()}</g></g>`;}
+</g><g transform="${G.Lw}">${hitsFace()}</g><g transform="${G.U}">${hitsHair()}</g>${hitsTop()}<g transform="${G.Lw}">${hitsEars()}</g></g>`;}
   if(G){
     const defs=`<defs>${hairDefs()}
 <mask id="mouthM" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="900"><rect width="1000" height="900" fill="#fff"/><ellipse cx="500" cy="489" rx="${40+L('M')*1.5}" ry="11" fill="#000"/></mask></defs>`;
@@ -1146,12 +1147,16 @@ ${foams}${nickSVG()}${sparkle}
 const HC=(c,d)=>`<path data-c="cell" data-i="${c}" d="${d}" fill="transparent"/>`;
 function hitsFace(){return `<ellipse data-c="face" cx="500" cy="440" rx="140" ry="130" fill="transparent"/>
 ${HC('KL','M352 420L440 430L446 520L392 520Z')}${HC('KR','M648 420L560 430L554 520L608 520Z')}${HC('C','M446 506H554L560 590H440Z')}${HC('M','M446 448H554V488H446Z')}`;}
+/* üst saç bölgeleri: resimli müşteride kafanın ölçüsüne göre (tepe ve ön perçem) */
+function topBox(k){const st=STATES[J.c];if(!st)return null;const g=st.geo,m=g.top+.4*g.r,K=PIW/1000,b=k==='T2'?[g.cx-.74*g.r,g.top-.04*g.r,1.48*g.r,.44*g.r]:[g.cx-.62*g.r,m,1.24*g.r,Math.max(.4*g.r,g.eye-.2*g.r-m)];
+  return [PIX+b[0]*K,PIY+b[1]*K,b[2]*K,b[3]*K].map(v=>+v.toFixed(1));}
+function hitsTop(){return ['T2','T1'].map(k=>{const b=J.len[k]!=null&&topBox(k);if(!b)return '';const e=k==='T2'?40:0;return HC(k,`M${b[0]} ${b[1]-e}h${b[2]}v${b[3]+e}h${-b[2]}Z`);}).join('');}
 function hitsHair(){
   const band=(a0,a1,r0,r1)=>{const pts=[];for(let a=a0;a<=a1;a+=5)pts.push(pol(a,r1));for(let a=a1;a>=a0;a-=5)pts.push(pol(a,r0));return 'M'+PP(pts)+'Z';};
   const T1=J.len.T1,yb=T1&&T1>5?238+(T1-5)*11.6:0;
   return `${HC('L3','M290 296H372V346H290Z')}${HC('L2','M290 346H368V392H290Z')}${HC('L1','M290 392H374V446H290Z')}
 ${HC('R3','M628 296H710V346H628Z')}${HC('R2','M632 346H710V392H632Z')}${HC('R1','M626 392H710V446H626Z')}
-${J.len.T2!=null?HC('T2',band(198,342,150,214)):''}${J.len.T1!=null?HC('T1',band(212,328,88,150)+(yb?`M392 238H608V${f1(yb)}H392Z`:'')):''}`;}
+${STATES[J.c]?'':J.len.T2!=null?HC('T2',band(198,342,150,214)):''}${STATES[J.c]?'':J.len.T1!=null?HC('T1',band(212,328,88,150)+(yb?`M392 238H608V${f1(yb)}H392Z`:'')):''}`;}
 function hitsEars(){return `<ellipse data-c="ear" data-i="L" cx="358" cy="402" rx="15" ry="20" fill="transparent"/><ellipse data-c="ear" data-i="R" cx="642" cy="402" rx="15" ry="20" fill="transparent"/>`;}
 
 /* ---- arka görünüm ---- */
@@ -1400,7 +1405,7 @@ function mirrorLines(){
 async function closePanel(){
   if(!J)return;sfx('click');const r=mirrorLines();
   mood(r.bad?'angry':r.ok?'happy':'neutral',2500);draw();
-  await modal('Ayna',`<div class="mirw"><div class="mir">${faceTag(J.c,J.len,J.orig,300,330)}<i>${r.bad?'😠':r.ok?'😊':'🤔'}</i></div><div>${r.out.map(t=>`<p style="margin:0 0 8px">"${esc(TT(t))}"</p>`).join('')}<p style="margin:6px 0 0;color:#5b6876;font-size:13px">${esc(CUST[J.c].n)}</p></div></div>`,[{t:'Devam',v:1,c:'y'}]);
+  await modal('Ayna',`<div class="mirw"><div class="mir">${faceTag(J.c,J.len,J.orig,300,330,1,r.bad?'angry':r.ok?'happy':'')}<i>${r.bad?'😠':r.ok?'😊':'🤔'}</i></div><div>${r.out.map(t=>`<p style="margin:0 0 8px">"${esc(TT(t))}"</p>`).join('')}<p style="margin:6px 0 0;color:#5b6876;font-size:13px">${esc(CUST[J.c].n)}</p></div></div>`,[{t:'Devam',v:1,c:'y'}]);
 }
 
 /* ---- sipariş paneli ---- */
@@ -1467,7 +1472,7 @@ function hintBar(){
 }
 const BOXF={T1:[400,182,200,58],T2:[352,112,296,70],L3:[290,296,82,50],L2:[290,346,78,46],L1:[290,392,84,54],R3:[628,296,82,50],R2:[632,346,78,46],R1:[626,392,84,54],
   M:[446,448,108,40],C:[440,506,120,84],KL:[352,420,94,100],KR:[554,420,94,100],earL:[336,378,44,48],earR:[620,378,44,48],face:[380,330,240,100]};
-function boxFor(k){const b=boxFor0(k);const G=b&&pgeo();if(!G)return b;
+function boxFor(k){if((k==='T1'||k==='T2')&&J.view==='front'&&STATES[J.c])return topBox(k);const b=boxFor0(k);const G=b&&pgeo();if(!G)return b;
   const f=['M','C','KL','KR','earL','earR','face'].includes(k)?G.lo:G.up;const p=f(b[0],b[1]),q=f(b[0]+b[2],b[1]+b[3]);return [+p[0].toFixed(1),+p[1].toFixed(1),+(q[0]-p[0]).toFixed(1),+(q[1]-p[1]).toFixed(1)];}
 function boxFor0(k){
   if(J.view==='front'){if(k==='T1'&&J.len.T1>5){return [400,182,200,+(238+(J.len.T1-5)*11.6-182).toFixed(1)];}return BOXF[k];}
@@ -1489,7 +1494,7 @@ function saveNow(){if(J&&S){S.cur=snapJob();save();}}
 /* ================= YÜZ: durum resimlerinden canlı bileşim, dökülen saç, eldeki alet ================= */
 const FIMG={};
 function faceImg(c,k){const id=c+'_'+k;if(FIMG[id])return FIMG[id];const o=FIMG[id]={ok:false};o.p=new Promise(r=>{const i=new Image();i.onload=()=>{o.ok=true;o.i=i;r(o);};i.onerror=()=>r(o);i.src=`faces/${id}.webp`;});return o;}
-const faceLoad=c=>STATES[c]?Promise.all(STATES[c].has.map(k=>faceImg(c,k).p)):Promise.resolve([]);
+const faceLoad=c=>STATES[c]?Promise.all([...STATES[c].has,...Object.values(STATES[c].ex||{})].map(k=>faceImg(c,k).p)):Promise.resolve([]);
 /* hangi bölge hangi resme oturuyor? */
 function faceUse(c,len,orig){
   const st=STATES[c],g=st.geo,r=g.r,cx=g.cx,eye=g.eye,chin=g.chin,has=k=>st.has.includes(k),f=n=>n.toFixed(1);
@@ -1503,22 +1508,23 @@ function faceUse(c,len,orig){
     KR:`M${f(xr+.08*r)} ${f(eye+.3*r)}L${f(cx+.3*r)} ${f(eye+.5*r)}L${f(cx+.24*r)} ${f(chin+.15*r)}L${f(xr)} ${f(chin)}Z`,
     C:`M${f(cx-.3*r)} ${f(eye+.78*r)}H${f(cx+.3*r)}L${f(cx+.26*r)} ${f(chin+.22*r)}H${f(cx-.26*r)}Z`,
     M:`M${f(cx-.4*r)} ${f(eye+.55*r)}H${f(cx+.4*r)}V${f(eye+.82*r)}H${f(cx-.4*r)}Z`};
+  if(st.fr)R.fr=`M${f(xa)} -100H${f(xb)}V${f(yT)}H${f(cx+.8*r)}V${f(eye+.12*r)}H${f(cx-.8*r)}V${f(yT)}H${f(xa)}Z`;
   const near=(S,v)=>{let best=S[0];for(const x of S)if(Math.abs(x.v-v)<Math.abs(best.v-v)-1e-9)best=x;return best.k;};
   const hairS=(O,g)=>st.hv?[{v:O,k:'h0'},...st.hv[g].filter(x=>x.v<O&&has(x.k))]:[{v:O,k:'h0'},...(has('h1')&&O>4.5?[{v:4,k:'h1'}]:[]),...(has('h2')?[{v:1,k:'h2'}]:[]),...(has('h3')?[{v:0,k:'h3'}]:[])];
   const beardS=O=>[{v:O,k:'h0'},...(has('b1')&&O>3.5?[{v:3,k:'b1'}]:[]),...(has('b0')?[{v:0,k:'b0'}]:[])];
-  const use={},order=[];const add=(k,reg)=>{if(k==='h0')return;if(!use[k]){use[k]=[];order.push(k);}use[k].push(R[reg]);};
+  let topK='h0';const use={},order=[];const add=(k,reg)=>{if(k==='h0')return;if(!use[k]){use[k]=[];order.push(k);}use[k].push(R[reg]);};
   const tv=['T1','T2'].filter(x=>len[x]!=null);
-  if(tv.length){const v=tv.reduce((a,x)=>a+len[x],0)/tv.length,O=tv.reduce((a,x)=>a+orig[x],0)/tv.length;add(near(hairS(O,'top'),v),'top');}
+  if(tv.length){const v=tv.reduce((a,x)=>a+len[x],0)/tv.length,O=tv.reduce((a,x)=>a+orig[x],0)/tv.length;topK=near(hairS(O,'top'),v);if(st.fr&&topK!=='h0')add('f1','fr');if(topK!=='f1')add(topK,'top');}
   for(const x of ['L3','L2','L1','R3','R2','R1'])if(len[x]!=null)add(near(hairS(orig[x],'side'),len[x]),x);
   for(const x of ['KL','KR','C','M']){const base=LOOK[c].len[x]||0;if(orig[x]>0)add(near(beardS(orig[x]),len[x]),x);else if(base>0&&has('b0'))add('b0',x);}
-  return {use,order,r};
+  return {use,order,r,topK};
 }
 /* bölgeleri yumuşak kenarla birleştir (saydam arka plan bozulmasın diye çıkar + ekle yöntemi) */
 const FCACHE=new Map();
-function composeFace(c,len,orig){
-  const {use,order,r}=faceUse(c,len,orig),key=c+'|'+order.map(k=>k+':'+use[k].join('')).join('|');
+function composeFace(c,len,orig,md){
+  const {use,order,r,topK}=faceUse(c,len,orig),ex=STATES[c].ex,xk=ex&&(ex[md+'_'+topK]||ex[md]),key=c+'|'+(xk||'')+'|'+order.map(k=>k+':'+use[k].join('')).join('|');
   if(FCACHE.has(key))return FCACHE.get(key);
-  const need=['h0',...order].map(k=>faceImg(c,k));if(need.some(o=>!o.ok))return null;
+  const need=['h0',...order,...(xk?[xk]:[])].map(k=>faceImg(c,k));if(need.some(o=>!o.ok))return null;
   const N=800,P=120,k=N/1000,mk=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h||w;return e;};
   const out=mk(N),o=out.getContext('2d');o.drawImage(faceImg(c,'h0').i,0,0,N,N);
   for(const st of order){
@@ -1527,14 +1533,15 @@ function composeFace(c,len,orig){
     const l=mk(N),lc=l.getContext('2d');lc.drawImage(faceImg(c,st).i,0,0,N,N);lc.globalCompositeOperation='destination-in';lc.drawImage(bm,0,0);
     o.globalCompositeOperation='destination-out';o.drawImage(bm,0,0);o.globalCompositeOperation='lighter';o.drawImage(l,0,0);o.globalCompositeOperation='source-over';
   }
+  if(xk)o.drawImage(faceImg(c,xk).i,0,0,N,N);
   out.fkey=key;if(FCACHE.size>40)FCACHE.delete(FCACHE.keys().next().value);FCACHE.set(key,out);return out;
 }
 /* küçük yüz resmi: kartlarda, aynada ve kasada müşterinin GÜNCEL saçıyla görünsün */
 let fcvN=0;
-function faceTag(c,len,orig,w=180,h=200,zoom=1){
+function faceTag(c,len,orig,w=180,h=200,zoom=1,md=''){
   if(!STATES[c])return portrait(c);
   const id='fcv'+(++fcvN),g=STATES[c].geo,L=Object.assign({},len),O=Object.assign({},orig);
-  const paint=n=>{const el=document.getElementById(id);if(!el)return;const f=composeFace(c,L,O);if(!f){if(n<40)faceLoad(c).then(()=>paint(n+20));return;}
+  const paint=n=>{const el=document.getElementById(id);if(!el)return;const f=composeFace(c,L,O,md);if(!f){if(n<40)faceLoad(c).then(()=>paint(n+20));return;}
     const x=el.getContext('2d'),H=(g.chin-g.top+g.r*1.15)/zoom,W=H*w/h,cy=(g.top-g.r*.3+(g.chin+g.r*.85))/2;x.clearRect(0,0,w,h);x.drawImage(f,(g.cx-W/2)*.8,(cy-H/2)*.8,W*.8,H*.8,0,0,w,h);};
   setTimeout(()=>paint(0),0);
   return `<canvas id="${id}" class="fcv" width="${w}" height="${h}"></canvas>`;
@@ -1547,7 +1554,7 @@ function layoutFace(){const c=$('#faceC'),x=$('#fxC');if(!c)return;const g=areaG
   c.style.left=g.ox+PIX*g.s+'px';c.style.top=g.oy+PIY*g.s+'px';c.style.width=c.style.height=PIW*g.s+'px';
   if(x.width!==Math.round(g.w*1.5)||x.height!==Math.round(g.h*1.5)){x.width=Math.round(g.w*1.5);x.height=Math.round(g.h*1.5);}fxDraw();}
 function drawFace(){
-  const el=$('#faceC');if(!el||!J)return;const f=STATES[J.c]&&composeFace(J.c,J.len,J.orig);
+  const el=$('#faceC');if(!el||!J)return;const f=STATES[J.c]&&composeFace(J.c,J.len,J.orig,J.mood==='pain'?'angry':J.mood);
   el.classList.toggle('squirm',!!(J.squirm&&!J.calm));
   if(!f){const jj=J;faceLoad(J.c).then(()=>{if(J===jj)drawFace();});if(FC.job!==J){FC.job=J;FC.cur=null;el.getContext('2d').clearRect(0,0,800,800);}return;}
   if(FC.job===J&&FC.cur===f)return;
@@ -1735,7 +1742,7 @@ function evaluate(){
 async function deliver(){
   const r=evaluate();saveNow();clearJob();
   show('counter');setCounter();const c=CUST[J.c],cu=$('#cust');
-  const mir=e=>`<div class="mirB"><div class="mir">${faceTag(J.c,J.len,J.orig,380,420)}<i>${e}</i></div><div class="mirO">${faceTag(J.c,J.orig,J.orig,120,120,1.1)}<b>${esc(TT('Önce'))}</b></div></div>`;
+  const mir=e=>`<div class="mirB"><div class="mir">${faceTag(J.c,J.len,J.orig,380,420,1,e==='😊'?'happy':e==='😠'?'angry':'')}<i>${e}</i></div><div class="mirO">${faceTag(J.c,J.orig,J.orig,120,120,1.1)}<b>${esc(TT('Önce'))}</b></div></div>`;
   cu.innerHTML=mir('🤔');cu.classList.remove('out');$('#dlgName').textContent=c.n;$('#dlgRole').textContent=c.r;
   await say(pick(['Bakalım aynada nasıl olmuş...','Önlüğü çıkar bakalım...','Hımm, bir bakayım...']),[{t:'Buyurun',v:1,c:'y'}]);
   sfx(r.q>=4?'ok':r.q>=3?'click':'bad');cu.innerHTML=mir(r.q>=4?'😊':r.q>=3?'😐':'😠');

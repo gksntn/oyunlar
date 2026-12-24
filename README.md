@@ -1,11 +1,12 @@
 # Oyunlar
 
-Göksan Çağrı Tunç'un tarayıcıda oynanan beş oyunu.
+Göksan Çağrı Tunç'un tarayıcıda oynanan altı oyunu.
 
 **Oyna:** https://gksntn.github.io/oyunlar/
 
 | Oyun | Ne yapıyorsun? |
 |---|---|
+| **Çöl Süvarisi: At Sürüşü** | Atınla kumullarda dörtnala koş, kanyonları geç, engelleri atla, vahada atını sula. Kum fırtınası, gece-gündüz ve dört kamera var. |
 | **Yaban Yolu: Arazi Sürüşü** | 4x4'ünle ormanda, çamurda ve dağ yollarında serbestçe sür. Değişen hava, gece-gündüz, dört kamera ve yolunu kesen haydutlar var. |
 | **Tamirhane: Laptop Doktoru** | Mahallenin teknik servisi senin. Bozuk laptopları aç, arızayı bul, tamir et, fiyat için pazarlık yap. |
 | **Sanayi: Oto Ustası** | Rıfat Usta atölyesini sana devretti. Arabayı lifte kaldır, lastik, akü, fren, yağ ve motor arızalarını bul, tamir et. |
@@ -20,6 +21,7 @@ Göksan Çağrı Tunç'un tarayıcıda oynanan beş oyunu.
 ## Klasörler
 
 - `index.html`: Açılış sayfası (oyunların kartları, dil seçimi)
+- `col-suvarisi/`: Çöl Süvarisi (Three.js; `game.js` oyun kodu, `assets.js` harita, dokular, at ve binici modeli, `LICENSES.txt` kullanılan açık kaynaklar)
 - `yaban-yolu/`: Yaban Yolu (Three.js; `game.js` oyun kodu, `assets.js` harita ve dokular, `LICENSES.txt` kullanılan açık kaynaklar)
 - `tamirhane/`: Tamirhane oyunu (`index.html` + karakter görselleri)
 - `sanayi/`: Sanayi oyunu (`index.html` + karakter ve araba görselleri)

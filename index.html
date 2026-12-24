@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oyunlar · Göksan Çağrı Tunç</title>
-<meta name="description" content="Yaban Yolu, Tamirhane, Sanayi, Berberhane ve Muayenehane: tarayıcıda, iPad'de ve telefonda oynanan beş oyun. İndirme yok, üyelik yok.">
+<meta name="description" content="Çöl Süvarisi, Yaban Yolu, Tamirhane, Sanayi, Berberhane ve Muayenehane: tarayıcıda, iPad'de ve telefonda oynanan altı oyun. İndirme yok, üyelik yok.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Oyunlar: Yaban Yolu, Tamirhane, Sanayi, Berberhane ve Muayenehane">
-<meta property="og:description" content="Ormanda 4x4 sür, laptop tamir et, araba onar, saç kes ya da hasta muayene et. Tarayıcıda oynanır, indirme yok, üyelik yok.">
+<meta property="og:title" content="Oyunlar: Çöl Süvarisi, Yaban Yolu, Tamirhane, Sanayi, Berberhane ve Muayenehane">
+<meta property="og:description" content="Çölde at sür, ormanda 4x4 kullan, laptop tamir et, araba onar, saç kes ya da hasta muayene et. Tarayıcıda oynanır, indirme yok, üyelik yok.">
 <meta property="og:image" content="https://gksntn.github.io/oyunlar/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -51,7 +51,7 @@ h1{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.05;margin:22px 0
 .san .art{background:#c0392b;background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 14px,transparent 14px 28px)}
 .ber .art{background:#fffdf7;background-image:repeating-linear-gradient(135deg,rgba(192,57,43,.22) 0 16px,transparent 16px 32px,rgba(36,89,160,.22) 32px 48px,transparent 48px 64px)}
 .dok .art{background:#c9ece2;background-image:radial-gradient(rgba(23,33,43,.08) 2px,transparent 2.2px);background-size:18px 18px}
-.yab{grid-column:1/-1}.yab .art{height:330px;background:#5d7a34}.card.yab .art img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;margin:0;filter:none}
+.yab .art{height:270px;background:#5d7a34}.col .art{background:#c98a45}.card.yab .art img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;margin:0;filter:none}.card.col .art img{object-position:50% 60%}
 .art img{height:214px;width:auto;margin:0 -26px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
 .art .tag{position:absolute;z-index:2;left:16px;top:14px;background:var(--y);border:3px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
 .body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -71,9 +71,15 @@ footer{max-width:1080px;margin:0 auto;padding:0 22px 30px;color:var(--mut);font-
   <label class="lang"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Dil / Language / Sprache"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
 </header>
 <main>
-  <h1 data-t="h1">Beş oyun, bir sürü macera.</h1>
+  <h1 data-t="h1">Altı oyun, bir sürü macera.</h1>
   <p class="lead" data-t="lead">Tarayıcıda oynanır. İndirme yok, üyelik yok.</p>
   <div class="cards">
+    <a class="card yab col" href="col-suvarisi/">
+      <div class="art"><span class="tag" data-t="colTag">3B at sürüşü</span><img src="col-suvarisi/kapak.webp" alt=""></div>
+      <div class="body"><h2 data-t="colT">Çöl Süvarisi: At Sürüşü</h2>
+        <p data-t="colD">Atınla uçsuz bucaksız kumullarda dörtnala koş, kanyonları geç, engelleri atla, vahada atını sula. Kum fırtınasına ve geceye hazır ol. Bilgisayarda ya da yeni bir iPad'de en iyi çalışır.</p>
+        <span class="play" data-t="play">Oyna</span></div>
+    </a>
     <a class="card yab" href="yaban-yolu/">
       <div class="art"><span class="tag" data-t="yabTag">3B açık dünya</span><img src="yaban-yolu/kapak.webp" alt=""></div>
       <div class="body"><h2 data-t="yabT">Yaban Yolu: Arazi Sürüşü</h2>
@@ -119,17 +125,17 @@ footer{max-width:1080px;margin:0 auto;padding:0 22px 30px;color:var(--mut);font-
 <script>
 (function(){
   var T={
-    tr:{yabTag:'3B açık dünya',yabT:'Yaban Yolu: Arazi Sürüşü',yabD:'4x4\'ünle ormanda, çamurda ve dağ yollarında serbestçe sür. Yağmura, geceye ve yolunu kesen haydutlara dikkat et. Bilgisayarda ya da yeni bir iPad\'de en iyi çalışır.',title:'Oyunlar · Göksan Çağrı Tunç',h1:'Beş oyun, bir sürü macera.',berTag:'Mahalle berberi',berT:'Berberhane: Mahalle Berberi',berD:'Kemal Usta yarışmaya gitti, dükkân sana emanet. Makine, makas ve ustura: fade kes, sakal düzelt, kulak kılı yak, kolonya ikram et.',lead:'Tarayıcıda oynanır. İndirme yok, üyelik yok.',tamTag:'Teknik servis',tamT:'Tamirhane: Laptop Doktoru',
+    tr:{colTag:'3B at sürüşü',colT:'Çöl Süvarisi: At Sürüşü',colD:'Atınla uçsuz bucaksız kumullarda dörtnala koş, kanyonları geç, engelleri atla, vahada atını sula. Kum fırtınasına ve geceye hazır ol. Bilgisayarda ya da yeni bir iPad\'de en iyi çalışır.',yabTag:'3B açık dünya',yabT:'Yaban Yolu: Arazi Sürüşü',yabD:'4x4\'ünle ormanda, çamurda ve dağ yollarında serbestçe sür. Yağmura, geceye ve yolunu kesen haydutlara dikkat et. Bilgisayarda ya da yeni bir iPad\'de en iyi çalışır.',title:'Oyunlar · Göksan Çağrı Tunç',h1:'Altı oyun, bir sürü macera.',berTag:'Mahalle berberi',berT:'Berberhane: Mahalle Berberi',berD:'Kemal Usta yarışmaya gitti, dükkân sana emanet. Makine, makas ve ustura: fade kes, sakal düzelt, kulak kılı yak, kolonya ikram et.',lead:'Tarayıcıda oynanır. İndirme yok, üyelik yok.',tamTag:'Teknik servis',tamT:'Tamirhane: Laptop Doktoru',
       tamD:'Mahallenin teknik servisi senin. Bozuk laptopları aç, arızayı bul, tamir et ve fiyat için pazarlık yap.',sanTag:'Oto sanayi',sanT:'Sanayi: Oto Ustası',sanD:'Rıfat Usta atölyeyi sana devretti. Arabayı lifte kaldır, lastik, akü, fren ve motor arızalarını bul, tamir et.',dokTag:'Mahalle doktoru',dokT:'Muayenehane: İnsan Doktoru',
       dokD:'Hastaları dinle, ateşini ölç, stetoskopla dinle, röntgen çek. Doğru teşhisi koy ve tedavi et.',play:'Oyna',howT:'Uygulama gibi kur',
       how1:'iPad ve iPhone: Safari\'de Paylaş düğmesi → Ana Ekrana Ekle.',how2:'Android: Chrome menüsü (⋮) → Uygulamayı yükle ya da Ana ekrana ekle.',
       how3:'Bir kere açtıktan sonra internetsiz de oynanır.',how4:'Telefonda ve iPad\'de cihazı yan çevir.',by:'Yapan'},
-    en:{yabTag:'3D open world',yabT:'Yaban Yolu: Off-Road Drive',yabD:'Take your 4x4 through forest, mud and mountain trails. Watch out for rain, nightfall and bandits blocking the road. Runs best on a computer or a recent iPad.',title:'Games · Göksan Çağrı Tunç',h1:'Five games, plenty of adventure.',berTag:'Neighborhood barber',berT:'Berberhane: Neighborhood Barber',berD:'Master Kemal is away at a competition and the shop is yours. Clipper, scissors and razor: cut fades, trim beards, singe ear hair, offer cologne.',lead:'Plays in your browser. No download, no sign-up.',tamTag:'Repair shop',tamT:'Repair Shop: Laptop Doctor',
+    en:{colTag:'3D horse riding',colT:'Çöl Süvarisi: Desert Rider',colD:'Gallop across endless dunes, ride through canyons, jump walls and water your horse at an oasis. Be ready for sandstorms and nightfall. Runs best on a computer or a recent iPad.',yabTag:'3D open world',yabT:'Yaban Yolu: Off-Road Drive',yabD:'Take your 4x4 through forest, mud and mountain trails. Watch out for rain, nightfall and bandits blocking the road. Runs best on a computer or a recent iPad.',title:'Games · Göksan Çağrı Tunç',h1:'Six games, plenty of adventure.',berTag:'Neighborhood barber',berT:'Berberhane: Neighborhood Barber',berD:'Master Kemal is away at a competition and the shop is yours. Clipper, scissors and razor: cut fades, trim beards, singe ear hair, offer cologne.',lead:'Plays in your browser. No download, no sign-up.',tamTag:'Repair shop',tamT:'Repair Shop: Laptop Doctor',
       tamD:'The neighborhood repair shop is yours. Open broken laptops, find the fault, fix it and haggle over the price.',sanTag:'Car garage',sanT:'Garage Row: Car Mechanic',sanD:'Master Rıfat handed you his garage. Put cars on the lift and fix tires, batteries, brakes and engine trouble.',dokTag:'Neighborhood doctor',dokT:'The Clinic: Human Doctor',
       dokD:'Listen to your patients, take their temperature, use the stethoscope, take an X-ray. Find the right diagnosis and treat them.',play:'Play',howT:'Install it like an app',
       how1:'iPad and iPhone: in Safari tap Share → Add to Home Screen.',how2:'Android: Chrome menu (⋮) → Install app or Add to Home screen.',
       how3:'After the first visit it also works offline.',how4:'On phones and iPads, turn the device sideways.',by:'Made by'},
-    de:{yabTag:'3D Open World',yabT:'Yaban Yolu: Geländefahrt',yabD:'Fahr mit deinem 4x4 frei durch Wald, Schlamm und Bergpfade. Achte auf Regen, Dunkelheit und Banditen, die den Weg versperren. Läuft am besten am Computer oder auf einem neueren iPad.',title:'Spiele · Göksan Çağrı Tunç',h1:'Fünf Spiele, jede Menge Abenteuer.',berTag:'Barbier im Viertel',berT:'Berberhane: Barbier im Viertel',berD:'Meister Kemal ist beim Wettbewerb, der Laden gehört dir. Maschine, Schere und Rasiermesser: Fades schneiden, Bärte trimmen, Ohrhaare absengen, Kölnisch Wasser anbieten.',lead:'Läuft im Browser. Kein Download, keine Anmeldung.',tamTag:'Werkstatt',tamT:'Werkstatt: Laptop-Doktor',
+    de:{colTag:'3D-Reiten',colT:'Çöl Süvarisi: Wüstenreiter',colD:'Galoppiere über endlose Dünen, reite durch Canyons, spring über Mauern und tränke dein Pferd in der Oase. Rechne mit Sandstürmen und Dunkelheit. Läuft am besten am Computer oder auf einem neueren iPad.',yabTag:'3D Open World',yabT:'Yaban Yolu: Geländefahrt',yabD:'Fahr mit deinem 4x4 frei durch Wald, Schlamm und Bergpfade. Achte auf Regen, Dunkelheit und Banditen, die den Weg versperren. Läuft am besten am Computer oder auf einem neueren iPad.',title:'Spiele · Göksan Çağrı Tunç',h1:'Sechs Spiele, jede Menge Abenteuer.',berTag:'Barbier im Viertel',berT:'Berberhane: Barbier im Viertel',berD:'Meister Kemal ist beim Wettbewerb, der Laden gehört dir. Maschine, Schere und Rasiermesser: Fades schneiden, Bärte trimmen, Ohrhaare absengen, Kölnisch Wasser anbieten.',lead:'Läuft im Browser. Kein Download, keine Anmeldung.',tamTag:'Werkstatt',tamT:'Werkstatt: Laptop-Doktor',
       tamD:'Die Reparaturwerkstatt im Viertel gehört dir. Öffne kaputte Laptops, finde den Fehler, repariere ihn und handle den Preis aus.',sanTag:'Autowerkstatt',sanT:'Werkstattmeile: Automechaniker',sanD:'Meister Rıfat hat dir seine Werkstatt übergeben. Heb Autos auf die Bühne und repariere Reifen, Batterien, Bremsen und Motorprobleme.',dokTag:'Hausarzt im Viertel',dokT:'Die Praxis: Menschendoktor',
       dokD:'Hör deinen Patienten zu, miss Fieber, hör sie mit dem Stethoskop ab, mach ein Röntgenbild. Stell die richtige Diagnose und behandle sie.',play:'Spielen',howT:'Wie eine App installieren',
       how1:'iPad und iPhone: in Safari auf Teilen → Zum Home-Bildschirm.',how2:'Android: Chrome-Menü (⋮) → App installieren oder Zum Startbildschirm hinzufügen.',
@@ -140,14 +146,14 @@ footer{max-width:1080px;margin:0 auto;padding:0 22px 30px;color:var(--mut);font-
   function put(k,v){try{localStorage.setItem(k,v);}catch(e){}}
   var L=get('oyunlar_lang');
   if(!T[L]){var n=(navigator.language||'').slice(0,2).toLowerCase();L=T[n]?n:'en';}
-  KEYS.forEach(function(k){if(!get(k))put(k,L);});if(!get('yaban_lang'))put('yaban_lang',JSON.stringify(L));
+  KEYS.forEach(function(k){if(!get(k))put(k,L);});['yaban_lang','col_lang'].forEach(function(k){if(!get(k))put(k,JSON.stringify(L));});
   function apply(l){
     document.documentElement.lang=l;document.title=T[l].title;
     var els=document.querySelectorAll('[data-t]');
     for(var i=0;i<els.length;i++){var v=T[l][els[i].getAttribute('data-t')];if(v!=null)els[i].textContent=v;}
   }
   var sel=document.getElementById('lang');sel.value=L;apply(L);
-  sel.addEventListener('change',function(){L=sel.value;put('oyunlar_lang',L);KEYS.forEach(function(k){put(k,L);});put('yaban_lang',JSON.stringify(L));apply(L);});
+  sel.addEventListener('change',function(){L=sel.value;put('oyunlar_lang',L);KEYS.forEach(function(k){put(k,L);});put('yaban_lang',JSON.stringify(L));put('col_lang',JSON.stringify(L));apply(L);});
   if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
 })();
 </script>

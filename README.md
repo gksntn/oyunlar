@@ -21,7 +21,7 @@ Göksan Çağrı Tunç'un tarayıcıda oynanan altı oyunu.
 ## Klasörler
 
 - `index.html`: Açılış sayfası (oyunların kartları, dil seçimi)
-- `col-suvarisi/`: Çöl Süvarisi (Three.js; `game_*.js` oyun kodu, `d*.js` harita, dokular, at ve binici modeli (parça parça), `LICENSES.txt` kullanılan açık kaynaklar)
+- `col-suvarisi/`: Çöl Süvarisi (Three.js; oyun kodu `index.html` içinde, `d*.js` harita, dokular, at ve binici modeli (parça parça), `LICENSES.txt` kullanılan açık kaynaklar)
 - `yaban-yolu/`: Yaban Yolu (Three.js; `game_*.js` oyun kodu, `assets.js` harita ve dokular, `LICENSES.txt` kullanılan açık kaynaklar)
 - `tamirhane/`: Tamirhane oyunu (`index.html` + karakter görselleri)
 - `sanayi/`: Sanayi oyunu (`index.html` + karakter ve araba görselleri)

@@ -1,8 +1,8 @@
 {
-  "name": "Oyunlar: Tamirhane, Sanayi, Berberhane ve Muayenehane",
+  "name": "Oyunlar: Yaban Yolu, Tamirhane, Sanayi, Berberhane ve Muayenehane",
   "short_name": "Oyunlar",
   "id": "./",
-  "description": "Laptop tamir et, araba onar, saç kes ya da hasta muayene et. Tarayıcıda oynanan dört oyun.",
+  "description": "Ormanda 4x4 sür, laptop tamir et, araba onar, saç kes ya da hasta muayene et. Tarayıcıda oynanan beş oyun.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

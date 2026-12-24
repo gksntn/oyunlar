@@ -1,11 +1,12 @@
 # Oyunlar
 
-Göksan Çağrı Tunç'un tarayıcıda oynanan dört oyunu.
+Göksan Çağrı Tunç'un tarayıcıda oynanan beş oyunu.
 
 **Oyna:** https://gksntn.github.io/oyunlar/
 
 | Oyun | Ne yapıyorsun? |
 |---|---|
+| **Yaban Yolu: Arazi Sürüşü** | 4x4'ünle ormanda, çamurda ve dağ yollarında serbestçe sür. Değişen hava, gece-gündüz, dört kamera ve yolunu kesen haydutlar var. |
 | **Tamirhane: Laptop Doktoru** | Mahallenin teknik servisi senin. Bozuk laptopları aç, arızayı bul, tamir et, fiyat için pazarlık yap. |
 | **Sanayi: Oto Ustası** | Rıfat Usta atölyesini sana devretti. Arabayı lifte kaldır, lastik, akü, fren, yağ ve motor arızalarını bul, tamir et. |
 | **Berberhane: Mahalle Berberi** | Kemal Usta yarışmaya gitti, dükkân sana emanet. Makine, makas ve usturayla fade kes, sakal düzelt, kulak kılı yak, kolonya ikram et. |
@@ -18,7 +19,8 @@ Göksan Çağrı Tunç'un tarayıcıda oynanan dört oyunu.
 
 ## Klasörler
 
-- `index.html`: Açılış sayfası (iki oyunun kartları, dil seçimi)
+- `index.html`: Açılış sayfası (oyunların kartları, dil seçimi)
+- `yaban-yolu/`: Yaban Yolu (Three.js; `game.js` oyun kodu, `assets.js` harita ve dokular, `LICENSES.txt` kullanılan açık kaynaklar)
 - `tamirhane/`: Tamirhane oyunu (`index.html` + karakter görselleri)
 - `sanayi/`: Sanayi oyunu (`index.html` + karakter ve araba görselleri)
 - `berberhane/`: Berberhane oyunu (`index.html` + karakter görselleri)

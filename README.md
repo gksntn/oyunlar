@@ -6,7 +6,7 @@ Göksan Çağrı Tunç'un tarayıcıda oynanan altı oyunu.
 
 | Oyun | Ne yapıyorsun? |
 |---|---|
-| **Çöl Süvarisi: At Sürüşü** | Atınla kumullarda dörtnala koş, kanyonları geç, engelleri atla, vahada atını sula. Kum fırtınası, gece-gündüz ve dört kamera var. |
+| **Çöl Süvarisi: At Sürüşü** | Atınla kumullarda dörtnala koş, hazine sandıklarını bul, altını atlı haydutlardan kaçır, at üstünde ok at. Kum fırtınası, gece-gündüz ve dört kamera var. |
 | **Yaban Yolu: Arazi Sürüşü** | 4x4'ünle ormanda, çamurda ve dağ yollarında serbestçe sür. Değişen hava, gece-gündüz, dört kamera ve yolunu kesen haydutlar var. |
 | **Tamirhane: Laptop Doktoru** | Mahallenin teknik servisi senin. Bozuk laptopları aç, arızayı bul, tamir et, fiyat için pazarlık yap. |
 | **Sanayi: Oto Ustası** | Rıfat Usta atölyesini sana devretti. Arabayı lifte kaldır, lastik, akü, fren, yağ ve motor arızalarını bul, tamir et. |
